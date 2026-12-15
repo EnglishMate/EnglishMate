@@ -1,122 +1,240 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import './App.css';
+import SignupFlow from './pages/auth/SignupFlow';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import ForgotPassword from './pages/auth/ForgotPassword';
+import Dashboard from './pages/Dashboard';
+import PlacementTest from './pages/placement/PlacementTest';
+import ProtectedRoute from './components/auth/ProtectedRoute';
+<Route path="/dashboard" element={<Dashboard />} />
+// Landing Page
+function LandingPage() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <div className="landing-page">
 
-      <div className="ticks"></div>
+        {/* Navigation */}
+        <header className="navbar">
+          <Link to="/" className="logo">
+            <img src="/logo.png" alt="EnglishMate Logo" />
+            <span>EnglishMate</span>
+          </Link>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <nav className="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#about">About us</a>
+          </nav>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          <div className="nav-buttons">
+            <Link to="/login" className="login-btn">
+              Log in
+            </Link>
+
+            <Link to="/signup" className="signup-btn">
+              Sign up
+            </Link>
+          </div>
+        </header>
+
+        {/* Hero Section */}
+        <main>
+          <section className="hero">
+
+            <div className="hero-content">
+            <span className="hero-label">
+              YOUR PERSONAL AI ENGLISH PARTNER
+            </span>
+
+              <h1>
+                Speak English
+                <br />
+                with <span>confidence.</span>
+              </h1>
+
+              <p>
+                Improve your English through personalized AI
+                conversations, interactive tests and daily practice.
+                Your journey to fluency starts here.
+              </p>
+
+              <div className="hero-buttons">
+                <Link to="/signup" className="primary-btn">
+                  Get Started
+                </Link>
+
+                <a href="#features" className="secondary-btn">
+                  Explore Features
+                </a>
+              </div>
+
+              <div className="hero-note">
+                Start learning at your own pace.
+              </div>
+            </div>
+
+            <div className="hero-visual">
+              <div className="chat-card">
+
+                <div className="chat-header">
+                  <div className="ai-avatar">AI</div>
+
+                  <div>
+                    <h3>Your English Partner</h3>
+                    <span>Ready to practice</span>
+                  </div>
+                </div>
+
+                <div className="chat-message ai-message">
+                  Hello! How was your day today?
+                </div>
+
+                <div className="chat-message user-message">
+                  It was very good, thank you!
+                </div>
+
+                <div className="chat-message ai-message">
+                  Great! Let's practice English together.
+                </div>
+
+                <div className="chat-input">
+                  Write your message...
+                  <span>➤</span>
+                </div>
+
+              </div>
+            </div>
+
+          </section>
+
+          {/* Features Section */}
+          <section className="features" id="features">
+
+            <div className="section-heading">
+              <span>LEARN SMARTER</span>
+
+              <h2>
+                Everything you need to improve your English
+              </h2>
+
+              <p>
+                Discover tools designed to help you learn,
+                practice and progress.
+              </p>
+            </div>
+
+            <div className="features-grid">
+
+              <article className="feature-card">
+                <h3>AI Conversations</h3>
+                <p>
+                  Practice English naturally with AI through
+                  Chat, Call and Screen Share modes.
+                </p>
+              </article>
+
+              <article className="feature-card">
+                <h3>English Tests</h3>
+                <p>
+                  Test your knowledge and discover your English level.
+                </p>
+              </article>
+
+              <article className="feature-card">
+                <h3>Track Your Progress</h3>
+                <p>
+                  Follow your learning journey and celebrate
+                  your improvements.
+                </p>
+              </article>
+
+            </div>
+          </section>
+
+          {/* How It Works */}
+          <section className="how-it-works" id="how-it-works">
+
+            <div className="section-heading">
+              <span>YOUR LEARNING JOURNEY</span>
+              <h2>Three steps to better English</h2>
+            </div>
+
+            <div className="steps-grid">
+
+              <article className="step-card">
+                <span>01</span>
+                <h3>Create your account</h3>
+                <p>
+                  Tell us about your goals and current English level.
+                </p>
+              </article>
+
+              <article className="step-card">
+                <span>02</span>
+                <h3>Start practicing</h3>
+                <p>
+                  Chat with AI, take tests and learn every day.
+                </p>
+              </article>
+
+              <article className="step-card">
+                <span>03</span>
+                <h3>Track your progress</h3>
+                <p>
+                  Measure your improvement and reach your goals.
+                </p>
+              </article>
+
+            </div>
+          </section>
+
+          {/* About Section */}
+          <section className="about" id="about">
+
+            <h2>Make English part of your everyday life.</h2>
+
+            <p>
+              EnglishMate combines AI-powered learning and
+              personalized practice to make your English journey
+              easier and more effective.
+            </p>
+
+            <Link to="/signup" className="primary-btn">
+              Start Your Journey
+            </Link>
+
+          </section>
+
+        </main>
+
+        {/* Footer */}
+        <footer className="footer">
+          <p>Learn English. Build confidence. Grow every day.</p>
+          <span>© 2026 EnglishMate. All rights reserved.</span>
+        </footer>
+
+      </div>
+  );
 }
 
-export default App
+// Main Application
+function App() {
+  return (
+      <BrowserRouter>
+        <Routes>
+
+
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/signup" element={<SignupFlow />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/placement-test" element={<PlacementTest />} />
+        </Routes>
+      </BrowserRouter>
+  );
+}
+
+export default App;
