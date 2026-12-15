@@ -1,6 +1,24 @@
-
-.idea/
+# Dependencies
 node_modules/
 frontend/node_modules/
+
+# Build
 dist/
 frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Backend
+backend/target/
+backend/.idea/
