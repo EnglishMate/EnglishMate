@@ -1,16 +1,25 @@
 
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
-
-function App() {
+import SignupFlow from './pages/auth/SignupFlow';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import ForgotPassword from './pages/auth/ForgotPassword';
+import Dashboard from './pages/Dashboard';
+import PlacementTest from './pages/placement/PlacementTest';
+import ProtectedRoute from './components/auth/ProtectedRoute';
+<Route path="/dashboard" element={<Dashboard />} />
+// Landing Page
+function LandingPage() {
   return (
       <div className="landing-page">
 
         {/* Navigation */}
         <header className="navbar">
-          <a href="/" className="logo">
+          <Link to="/" className="logo">
             <img src="/logo.png" alt="EnglishMate Logo" />
             <span>EnglishMate</span>
-          </a>
+          </Link>
 
           <nav className="nav-links">
             <a href="#features">Features</a>
@@ -19,8 +28,13 @@ function App() {
           </nav>
 
           <div className="nav-buttons">
-            <a href="/login" className="login-btn">Log in</a>
-            <a href="/signup" className="signup-btn">Sign up</a>
+            <Link to="/login" className="login-btn">
+              Log in
+            </Link>
+
+            <Link to="/signup" className="signup-btn">
+              Sign up
+            </Link>
           </div>
         </header>
 
@@ -46,9 +60,9 @@ function App() {
               </p>
 
               <div className="hero-buttons">
-                <a href="/signup" className="primary-btn">
+                <Link to="/signup" className="primary-btn">
                   Get Started
-                </a>
+                </Link>
 
                 <a href="#features" className="secondary-btn">
                   Explore Features
@@ -62,8 +76,10 @@ function App() {
 
             <div className="hero-visual">
               <div className="chat-card">
+
                 <div className="chat-header">
                   <div className="ai-avatar">AI</div>
+
                   <div>
                     <h3>Your English Partner</h3>
                     <span>Ready to practice</span>
@@ -86,6 +102,7 @@ function App() {
                   Write your message...
                   <span>➤</span>
                 </div>
+
               </div>
             </div>
 
@@ -93,9 +110,14 @@ function App() {
 
           {/* Features Section */}
           <section className="features" id="features">
+
             <div className="section-heading">
               <span>LEARN SMARTER</span>
-              <h2>Everything you need to improve your English</h2>
+
+              <h2>
+                Everything you need to improve your English
+              </h2>
+
               <p>
                 Discover tools designed to help you learn,
                 practice and progress.
@@ -103,10 +125,12 @@ function App() {
             </div>
 
             <div className="features-grid">
+
               <article className="feature-card">
                 <h3>AI Conversations</h3>
                 <p>
-                  Practice English naturally with AI through Chat, Call and Screen Share modes.
+                  Practice English naturally with AI through
+                  Chat, Call and Screen Share modes.
                 </p>
               </article>
 
@@ -124,48 +148,62 @@ function App() {
                   your improvements.
                 </p>
               </article>
+
             </div>
           </section>
 
-          {/* How It Works Section */}
+          {/* How It Works */}
           <section className="how-it-works" id="how-it-works">
+
             <div className="section-heading">
               <span>YOUR LEARNING JOURNEY</span>
               <h2>Three steps to better English</h2>
             </div>
 
             <div className="steps-grid">
+
               <article className="step-card">
                 <span>01</span>
                 <h3>Create your account</h3>
-                <p>Tell us about your goals and current English level.</p>
+                <p>
+                  Tell us about your goals and current English level.
+                </p>
               </article>
 
               <article className="step-card">
                 <span>02</span>
                 <h3>Start practicing</h3>
-                <p>Chat with AI, take tests and learn every day.</p>
+                <p>
+                  Chat with AI, take tests and learn every day.
+                </p>
               </article>
 
               <article className="step-card">
                 <span>03</span>
                 <h3>Track your progress</h3>
-                <p>Measure your improvement and reach your goals.</p>
+                <p>
+                  Measure your improvement and reach your goals.
+                </p>
               </article>
+
             </div>
           </section>
 
           {/* About Section */}
           <section className="about" id="about">
+
             <h2>Make English part of your everyday life.</h2>
+
             <p>
               EnglishMate combines AI-powered learning and
               personalized practice to make your English journey
               easier and more effective.
             </p>
-            <a href="/signup" className="primary-btn">
+
+            <Link to="/signup" className="primary-btn">
               Start Your Journey
-            </a>
+            </Link>
+
           </section>
 
         </main>
@@ -177,6 +215,25 @@ function App() {
         </footer>
 
       </div>
+  );
+}
+
+// Main Application
+function App() {
+  return (
+      <BrowserRouter>
+        <Routes>
+
+
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/signup" element={<SignupFlow />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/placement-test" element={<PlacementTest />} />
+        </Routes>
+      </BrowserRouter>
   );
 }
 
