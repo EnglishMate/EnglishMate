@@ -8,6 +8,7 @@ public class AuthResponse {
     private String email;
     private String englishLevel;
     private boolean placementTestCompleted;
+    private String token;
 
     public AuthResponse() {
     }
@@ -64,5 +65,13 @@ public class AuthResponse {
 
     public void setPlacementTestCompleted(boolean placementTestCompleted) {
         this.placementTestCompleted = placementTestCompleted;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 }

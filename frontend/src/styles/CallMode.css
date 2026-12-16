@@ -1,0 +1,951 @@
+
+/* =========================================
+   ENGLISHMATE PREMIUM CALL MODE
+========================================= */
+
+.call-page {
+    min-height: 100vh;
+    padding: 25px 4%;
+    background:
+            radial-gradient(circle at 50% 0%, #eeebff 0%, transparent 42%),
+            #f8f6ff;
+    color: #272757;
+    font-family: inherit;
+}
+
+.call-container {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    border: none;
+    background: transparent;
+    color: #68689a;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    color: #272757;
+    transform: translateX(-3px);
+}
+
+.call-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.call-label {
+    display: inline-block;
+    color: #8581cb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.call-header h1 {
+    color: #272757;
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 10px;
+    font-weight: 800;
+}
+
+.call-header p {
+    color: #8585a5;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =========================================
+   TEACHER SELECTION
+========================================= */
+
+.tutor-selection {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e9e7f5;
+    border-radius: 26px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 35px rgba(39, 39, 87, 0.05);
+}
+
+.tutor-selection-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.tutor-selection-heading h2 {
+    color: #272757;
+    font-size: 25px;
+    margin: 5px 0 8px;
+}
+
+.tutor-selection-heading p {
+    color: #9292ae;
+    font-size: 13px;
+    margin: 0;
+}
+
+.tutors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tutor-card {
+    position: relative;
+    min-width: 0;
+    padding: 15px;
+    border: 2px solid #efedf7;
+    border-radius: 20px;
+    background: #fcfbff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #272757;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tutor-card:hover {
+    transform: translateY(-5px);
+    border-color: #c4c0f0;
+    box-shadow: 0 12px 25px rgba(90, 82, 170, 0.1);
+}
+
+.tutor-card.selected {
+    border-color: #7775d9;
+    background: #f5f3ff;
+    box-shadow: 0 10px 25px rgba(119, 117, 217, 0.12);
+}
+
+.tutor-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #7775d9;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tutor-image-container {
+    width: 100%;
+    height: 155px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #eeebff;
+    margin-bottom: 13px;
+}
+
+.tutor-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.3s ease;
+}
+
+.tutor-card:hover .tutor-image {
+    transform: scale(1.05);
+}
+
+.tutor-card h3 {
+    color: #272757;
+    font-size: 19px;
+    margin: 5px 0 7px;
+}
+
+.tutor-personality {
+    color: #7775d9;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.tutor-card p {
+    color: #9292aa;
+    font-size: 11px;
+    line-height: 1.5;
+    min-height: 34px;
+    margin: 0 0 10px;
+}
+
+.tutor-accent {
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #efedff;
+    color: #615eb0;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================================
+   SELECTED TEACHER / START CALL
+========================================= */
+
+.ready-call-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 25px;
+    border: 1px solid #e8e5f5;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(39, 39, 87, 0.04);
+}
+
+.ready-tutor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ready-tutor img {
+    width: 62px;
+    height: 62px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 17px;
+    background: #efedff;
+}
+
+.ready-tutor span {
+    display: block;
+    color: #9995c9;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin-bottom: 5px;
+}
+
+.ready-tutor h3 {
+    color: #272757;
+    font-size: 18px;
+    margin: 0 0 3px;
+}
+
+.ready-tutor p {
+    color: #9292ae;
+    font-size: 12px;
+    margin: 0;
+}
+
+.start-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6259c9, #8a72e9);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(105, 91, 205, 0.25);
+    transition: all 0.25s ease;
+}
+
+.start-call:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(105, 91, 205, 0.35);
+}
+
+.start-call:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   ACTIVE CALL LAYOUT
+========================================= */
+
+.active-call-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.active-call-layout.conversation-visible {
+    grid-template-columns: minmax(0, 1.1fr) minmax(350px, 0.9fr);
+}
+
+/* =========================================
+   PREMIUM CALL SCREEN
+========================================= */
+
+.premium-call-screen {
+    position: relative;
+    min-height: 650px;
+    padding: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    background:
+            radial-gradient(circle at 50% 38%, rgba(133, 108, 226, 0.32), transparent 35%),
+            radial-gradient(circle at 10% 90%, rgba(99, 81, 190, 0.2), transparent 35%),
+            linear-gradient(145deg, #171735, #292451 55%, #40346e);
+    box-shadow: 0 25px 65px rgba(39, 39, 87, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.premium-call-screen::before,
+.premium-call-screen::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(193, 177, 255, 0.07);
+    pointer-events: none;
+}
+
+.premium-call-screen::before {
+    top: -150px;
+    right: -100px;
+}
+
+.premium-call-screen::after {
+    bottom: -180px;
+    left: -100px;
+}
+
+.call-screen-top {
+    position: absolute;
+    top: 27px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.call-screen-top .call-label {
+    color: #c1b7f8;
+    margin: 0;
+}
+
+.secure-call {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #b4afd2;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.secure-call span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55d6a0;
+    box-shadow: 0 0 10px #55d6a0;
+}
+
+/* Avatar and animated rings */
+
+.call-avatar-wrapper {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.call-avatar {
+    position: relative;
+    z-index: 2;
+    width: 165px;
+    height: 165px;
+    overflow: hidden;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: #6659a7;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.call-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.call-avatar-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(185, 168, 255, 0.35);
+    border-radius: 50%;
+}
+
+.ring-two {
+    inset: 12px;
+}
+
+.ring-three {
+    inset: 24px;
+}
+
+.call-avatar-wrapper.connecting .ring-one {
+    animation: callRinging 2s ease-out infinite;
+}
+
+.call-avatar-wrapper.connecting .ring-two {
+    animation: callRinging 2s ease-out infinite 0.45s;
+}
+
+.call-avatar-wrapper.connecting .ring-three {
+    animation: callRinging 2s ease-out infinite 0.9s;
+}
+
+.call-avatar-wrapper.speaking .call-avatar {
+    animation: avatarSpeaking 1.3s ease-in-out infinite;
+}
+
+.call-avatar-wrapper.speaking .ring-one {
+    animation: speakingRing 1.3s ease-in-out infinite;
+}
+
+@keyframes callRinging {
+    0% {
+        transform: scale(0.85);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+@keyframes speakingRing {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.35;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 0.9;
+    }
+}
+
+@keyframes avatarSpeaking {
+    0%, 100% {
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    }
+    50% {
+        box-shadow: 0 0 35px rgba(173, 147, 255, 0.65);
+    }
+}
+
+/* Tutor name and status */
+
+.premium-call-screen > h2 {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 29px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.call-teacher-role {
+    color: #b6afd9;
+    font-size: 13px;
+}
+
+.premium-call-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 23px;
+    color: #e0dcf7;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #51d6a0;
+    box-shadow: 0 0 12px rgba(81, 214, 160, 0.8);
+}
+
+.connecting-dot {
+    background: #d8bdff;
+    box-shadow: 0 0 12px rgba(216, 189, 255, 0.8);
+    animation: dotBlink 1s ease-in-out infinite;
+}
+
+@keyframes dotBlink {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Audio wave */
+
+.premium-audio-wave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 38px;
+    margin-top: 15px;
+}
+
+.premium-audio-wave span {
+    width: 4px;
+    height: 6px;
+    border-radius: 10px;
+    background: #8f84c8;
+    opacity: 0.5;
+}
+
+.premium-audio-wave.active span {
+    opacity: 1;
+    background: #c1a8ff;
+    animation: premiumWave 0.7s ease-in-out infinite alternate;
+}
+
+.premium-audio-wave span:nth-child(2),
+.premium-audio-wave span:nth-child(8) {
+    animation-delay: 0.15s;
+}
+
+.premium-audio-wave span:nth-child(3),
+.premium-audio-wave span:nth-child(7) {
+    animation-delay: 0.3s;
+}
+
+.premium-audio-wave span:nth-child(4),
+.premium-audio-wave span:nth-child(6) {
+    animation-delay: 0.45s;
+}
+
+.premium-audio-wave span:nth-child(5) {
+    animation-delay: 0.55s;
+}
+
+@keyframes premiumWave {
+    from {
+        height: 7px;
+    }
+    to {
+        height: 31px;
+    }
+}
+
+/* Call controls */
+
+.premium-call-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.premium-control {
+    width: 59px;
+    height: 59px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.premium-control:hover {
+    transform: translateY(-4px);
+}
+
+.mic-control {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.mic-control.muted {
+    background: #665b86;
+    color: #ffd4d4;
+}
+
+.end-control {
+    width: 68px;
+    height: 68px;
+    background: #e84c65;
+    transform: rotate(135deg);
+    box-shadow: 0 8px 22px rgba(232, 76, 101, 0.3);
+}
+
+.end-control:hover {
+    background: #d93653;
+    transform: rotate(135deg) translateY(-3px);
+}
+
+.conversation-control {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.conversation-control.selected {
+    background: #8273d7;
+    border-color: #b9aaff;
+}
+
+.call-screen-hint {
+    margin: 27px 0 0;
+    color: #a9a2ca;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================
+   CONVERSATION PANEL
+========================================= */
+
+.conversation-box {
+    min-width: 0;
+    height: 650px;
+    border: 1px solid #e9e7f3;
+    border-radius: 25px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(39, 39, 87, 0.06);
+}
+
+.conversation-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid #efedf6;
+}
+
+.conversation-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #f0efff;
+    color: #7775d9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.conversation-header h3 {
+    color: #272757;
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+.conversation-header p {
+    color: #9999b4;
+    font-size: 11px;
+    margin: 0;
+}
+
+.conversation-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: #36a879;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.conversation-live span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #36b783;
+}
+
+.conversation-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.conversation-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.conversation-messages::-webkit-scrollbar-thumb {
+    background: #d8d7e8;
+    border-radius: 10px;
+}
+
+.empty-conversation {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #aaa5d1;
+}
+
+.empty-conversation h4 {
+    color: #272757;
+    font-size: 15px;
+    margin: 15px 0 7px;
+}
+
+.empty-conversation p {
+    max-width: 230px;
+    color: #9999b4;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.message {
+    max-width: 85%;
+    padding: 12px 15px;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+    animation: messageAppear 0.25s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-sender {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.message p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.ai-message {
+    align-self: flex-start;
+    background: #f1f0fa;
+    color: #272757;
+    border-bottom-left-radius: 5px;
+}
+
+.ai-message .message-sender {
+    color: #7775b5;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: #343064;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.user-message .message-sender {
+    color: #d9d5fa;
+}
+
+.conversation-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 18px;
+    border-top: 1px solid #efedf6;
+    color: #aaaac0;
+    font-size: 10px;
+}
+
+.mic-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.mic-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c5c5d5;
+}
+
+.mic-status.active span {
+    background: #36b783;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.call-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #9999b4;
+    font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+    .tutors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .active-call-layout.conversation-visible {
+        grid-template-columns: 1fr;
+    }
+
+    .conversation-box {
+        height: 430px;
+    }
+
+    .premium-call-screen {
+        min-height: 600px;
+    }
+}
+
+@media (max-width: 600px) {
+    .call-page {
+        padding: 18px 12px;
+    }
+
+    .tutor-selection {
+        padding: 20px 13px;
+    }
+
+    .tutors-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .tutor-card {
+        padding: 10px;
+    }
+
+    .tutor-image-container {
+        height: 125px;
+    }
+
+    .tutor-card h3 {
+        font-size: 16px;
+    }
+
+    .tutor-card p {
+        font-size: 10px;
+        min-height: 45px;
+    }
+
+    .ready-call-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+    }
+
+    .ready-call-card .start-call {
+        width: 100%;
+    }
+
+    .premium-call-screen {
+        min-height: 590px;
+        padding: 20px 12px;
+        border-radius: 22px;
+    }
+
+    .call-screen-top {
+        left: 17px;
+        right: 17px;
+        top: 20px;
+    }
+
+    .secure-call {
+        font-size: 8px;
+    }
+
+    .call-avatar-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+
+    .call-avatar {
+        width: 140px;
+        height: 140px;
+    }
+
+    .premium-call-screen > h2 {
+        font-size: 25px;
+    }
+
+    .premium-call-controls {
+        gap: 17px;
+    }
+
+    .premium-control {
+        width: 53px;
+        height: 53px;
+    }
+
+    .end-control {
+        width: 62px;
+        height: 62px;
+    }
+
+    .conversation-box {
+        height: 400px;
+    }
+}
+
+@media (max-width: 370px) {
+    .tutors-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tutor-image-container {
+        height: 190px;
+    }
+}

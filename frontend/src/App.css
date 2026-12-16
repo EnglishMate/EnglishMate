@@ -474,20 +474,3 @@ a {
   object-fit: contain;
   mix-blend-mode: normal;
 }
-/* Navbar logo and brand name */
-.navbar .logo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-decoration: none;
-  color: #272757;
-  font-size: 32px;
-  font-weight: 800;
-}
-
-.navbar .logo img {
-  height: 70px;
-  width: auto;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}

@@ -1,20 +1,21 @@
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import ChooseTutor from "./pages/ChooseTutor";
+import "./App.css";
+import "./styles/Home.css";
 
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import './App.css';
-import SignupFlow from './pages/auth/SignupFlow';
-import Login from './pages/auth/Login';
-import Register from './pages/auth/Register';
-import ForgotPassword from './pages/auth/ForgotPassword';
-import Dashboard from './pages/Dashboard';
-import PlacementTest from './pages/placement/PlacementTest';
-import ProtectedRoute from './components/auth/ProtectedRoute';
-<Route path="/dashboard" element={<Dashboard />} />
-// Landing Page
+import Sidebar from "./components/Sidebar";
+import Home from "./pages/Dashboard/Home";
+import CallMode from "./pages/call/CallMode";
+import SignupFlow from "./pages/auth/SignupFlow";
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import PlacementTest from "./pages/placement/PlacementTest";
+
+// Page d'accueil publique
 function LandingPage() {
   return (
       <div className="landing-page">
-
-        {/* Navigation */}
         <header className="navbar">
           <Link to="/" className="logo">
             <img src="/logo.png" alt="EnglishMate Logo" />
@@ -31,17 +32,14 @@ function LandingPage() {
             <Link to="/login" className="login-btn">
               Log in
             </Link>
-
             <Link to="/signup" className="signup-btn">
               Sign up
             </Link>
           </div>
         </header>
 
-        {/* Hero Section */}
         <main>
           <section className="hero">
-
             <div className="hero-content">
             <span className="hero-label">
               YOUR PERSONAL AI ENGLISH PARTNER
@@ -63,7 +61,6 @@ function LandingPage() {
                 <Link to="/signup" className="primary-btn">
                   Get Started
                 </Link>
-
                 <a href="#features" className="secondary-btn">
                   Explore Features
                 </a>
@@ -76,10 +73,8 @@ function LandingPage() {
 
             <div className="hero-visual">
               <div className="chat-card">
-
                 <div className="chat-header">
                   <div className="ai-avatar">AI</div>
-
                   <div>
                     <h3>Your English Partner</h3>
                     <span>Ready to practice</span>
@@ -89,11 +84,9 @@ function LandingPage() {
                 <div className="chat-message ai-message">
                   Hello! How was your day today?
                 </div>
-
                 <div className="chat-message user-message">
                   It was very good, thank you!
                 </div>
-
                 <div className="chat-message ai-message">
                   Great! Let's practice English together.
                 </div>
@@ -102,22 +95,14 @@ function LandingPage() {
                   Write your message...
                   <span>➤</span>
                 </div>
-
               </div>
             </div>
-
           </section>
 
-          {/* Features Section */}
           <section className="features" id="features">
-
             <div className="section-heading">
               <span>LEARN SMARTER</span>
-
-              <h2>
-                Everything you need to improve your English
-              </h2>
-
+              <h2>Everything you need to improve your English</h2>
               <p>
                 Discover tools designed to help you learn,
                 practice and progress.
@@ -125,7 +110,6 @@ function LandingPage() {
             </div>
 
             <div className="features-grid">
-
               <article className="feature-card">
                 <h3>AI Conversations</h3>
                 <p>
@@ -148,20 +132,16 @@ function LandingPage() {
                   your improvements.
                 </p>
               </article>
-
             </div>
           </section>
 
-          {/* How It Works */}
           <section className="how-it-works" id="how-it-works">
-
             <div className="section-heading">
               <span>YOUR LEARNING JOURNEY</span>
               <h2>Three steps to better English</h2>
             </div>
 
             <div className="steps-grid">
-
               <article className="step-card">
                 <span>01</span>
                 <h3>Create your account</h3>
@@ -185,53 +165,72 @@ function LandingPage() {
                   Measure your improvement and reach your goals.
                 </p>
               </article>
-
             </div>
           </section>
 
-          {/* About Section */}
           <section className="about" id="about">
-
             <h2>Make English part of your everyday life.</h2>
-
             <p>
               EnglishMate combines AI-powered learning and
               personalized practice to make your English journey
               easier and more effective.
             </p>
-
             <Link to="/signup" className="primary-btn">
               Start Your Journey
             </Link>
-
           </section>
-
         </main>
 
-        {/* Footer */}
         <footer className="footer">
           <p>Learn English. Build confidence. Grow every day.</p>
           <span>© 2026 EnglishMate. All rights reserved.</span>
         </footer>
-
       </div>
   );
 }
 
-// Main Application
+// Dashboard de l'apprenant
+function LearnerDashboard() {
+  return (
+      <div className="app-layout">
+        <Sidebar />
+        <main className="main-content">
+          <Home />
+        </main>
+      </div>
+  );
+}
+
+// Application principale et navigation
 function App() {
   return (
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
 
+          <Route path="/signup" element={<SignupFlow />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
 
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/signup" element={<SignupFlow />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/placement-test" element={<PlacementTest />} />
+          <Route
+              path="/placement-test"
+              element={<PlacementTest />}
+          />
+
+          <Route
+              path="/dashboard"
+              element={<LearnerDashboard />
+              }
+          />
+          <Route
+              path="/choose-tutor"
+              element={<ChooseTutor />}
+          />
+          <Route
+              path="/call"
+              element={<CallMode />}
+          />
         </Routes>
       </BrowserRouter>
   );

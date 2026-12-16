@@ -9,7 +9,7 @@ import ma.ensiasd.englishmatebackend.dto.AuthResponse;
 import ma.ensiasd.englishmatebackend.service.AuthService;
 import ma.ensiasd.englishmatebackend.entity.User;
 import ma.ensiasd.englishmatebackend.entity.LearningProfile;
-
+import ma.ensiasd.englishmatebackend.service.JwtService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
@@ -25,7 +25,8 @@ public class AuthResource {
 
     @Inject
     private AuthService authService;
-
+    @Inject
+    private JwtService jwtService;
     // Register
     @POST
     @Path("/register")
@@ -99,24 +100,21 @@ public class AuthResource {
 
         LearningProfile profile = user.getLearningProfile();
 
-        String englishLevel = null;
-        boolean placementTestCompleted = false;
-
-        if (profile != null) {
-            englishLevel = profile.getEnglishLevel();
-            placementTestCompleted =
-                    profile.isPlacementTestCompleted();
-        }
-
-        return new AuthResponse(
+        AuthResponse response = new AuthResponse(
                 user.getId(),
                 user.getFullName(),
                 user.getEmail(),
-                englishLevel,
-                placementTestCompleted
+                profile != null ? profile.getEnglishLevel() : null,
+                profile != null && profile.isPlacementTestCompleted()
         );
-    }
 
+        // Generate JWT for the authenticated user
+        String token = jwtService.generateToken(user.getId());
+
+        response.setToken(token);
+
+        return response;
+    }
     // Error response
     public static class ErrorResponse {
 

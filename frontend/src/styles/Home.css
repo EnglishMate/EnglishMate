@@ -1,0 +1,72 @@
+/* Espace réservé au menu latéral */
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    padding: 40px;
+    background-color: #F8F6FF;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+.dashboard-home {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* Section de bienvenue */
+.welcome-section {
+    margin-bottom: 42px;
+}
+
+.welcome-section h1 {
+    color: #272757;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.welcome-section p {
+    color: #6D8196;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Learning Modes */
+.learning-section {
+    width: 100%;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: #272757;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #6D8196;
+    font-size: 13px;
+}
+
+/* Deux cartes par ligne */
+.modes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .modes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+}

@@ -1,0 +1,98 @@
+
+.mode-card {
+    background-color: #E8E8F0;
+    border: 1px solid #CBCBCB;
+    border-radius: 20px;
+    padding: 26px;
+    min-height: 245px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mode-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 30px rgba(39, 39, 87, 0.12);
+    border-color: #8686AC;
+}
+
+.mode-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mode-icon {
+    width: 58px;
+    height: 58px;
+    background-color: #F8F6FF;
+    color: #505081;
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.premium-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #272757;
+    color: #F8F6FF;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.free-badge {
+    background-color: #F8F6FF;
+    color: #505081;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.mode-card-content {
+    margin-top: 24px;
+}
+
+.mode-card-content h3 {
+    color: #272757;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.mode-card-content p {
+    color: #4A4A4A;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.mode-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    color: #505081;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mode-arrow {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.mode-card:hover .mode-arrow {
+    transform: translateX(5px);
+}
