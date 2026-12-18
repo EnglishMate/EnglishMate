@@ -8,6 +8,9 @@ public class AuthResponse {
     private String email;
     private String englishLevel;
     private boolean placementTestCompleted;
+    private String token;
+    private String subscriptionType;
+    private String subscriptionStatus;
 
     public AuthResponse() {
     }
@@ -64,5 +67,28 @@ public class AuthResponse {
 
     public void setPlacementTestCompleted(boolean placementTestCompleted) {
         this.placementTestCompleted = placementTestCompleted;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+    public String getSubscriptionType() {
+        return subscriptionType;
+    }
+
+    public void setSubscriptionType(String subscriptionType) {
+        this.subscriptionType = subscriptionType;
+    }
+
+    public String getSubscriptionStatus() {
+        return subscriptionStatus;
+    }
+
+    public void setSubscriptionStatus(String subscriptionStatus) {
+        this.subscriptionStatus = subscriptionStatus;
     }
 }

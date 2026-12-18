@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
 import "./App.css";
@@ -5,13 +6,17 @@ import "./styles/Home.css";
 
 import Sidebar from "./components/Sidebar";
 import Home from "./pages/Dashboard/Home";
-
+import Offers from "./pages/offers/Offers";
 import SignupFlow from "./pages/auth/SignupFlow";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 import PlacementTest from "./pages/placement/PlacementTest";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+
+import ChooseTutor from "./pages/ChooseTutor";
+import CallMode from "./pages/call/CallMode";
+import ScreenShare from "./pages/screen-share/ScreenShare";
 
 // Page d'accueil publique
 function LandingPage() {
@@ -219,11 +224,54 @@ function App() {
           element={<PlacementTest />}
         />
 
+        {/* Dashboard protégé */}
         <Route
           path="/dashboard"
           element={
             <ProtectedRoute>
               <LearnerDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/offers"
+          element={
+            <ProtectedRoute>
+              <div className="app-layout">
+                <Sidebar />
+                <main className="main-content">
+                  <Offers />
+                </main>
+              </div>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Sélection du tuteur IA */}
+        <Route
+          path="/choose-tutor"
+          element={
+            <ProtectedRoute>
+              <ChooseTutor />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Conversation vocale avec l'IA */}
+        <Route
+          path="/call"
+          element={
+            <ProtectedRoute>
+              <CallMode />
+            </ProtectedRoute>
+          }
+        />
+        {/* Partage d'écran avec l'IA */}
+        <Route
+          path="/screen-share"
+          element={
+            <ProtectedRoute>
+              <ScreenShare />
             </ProtectedRoute>
           }
         />

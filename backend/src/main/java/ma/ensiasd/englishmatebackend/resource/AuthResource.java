@@ -17,7 +17,7 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-
+import ma.ensiasd.englishmatebackend.service.JwtService;
 @Path("/auth")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
@@ -25,6 +25,8 @@ public class AuthResource {
 
     @Inject
     private AuthService authService;
+    @Inject
+    private JwtService jwtService;
 
     // Register
     @POST
@@ -95,6 +97,7 @@ public class AuthResource {
     }
 
     // Build authentication response
+    // Build authentication response
     private AuthResponse createAuthResponse(User user) {
 
         LearningProfile profile = user.getLearningProfile();
@@ -108,13 +111,28 @@ public class AuthResource {
                     profile.isPlacementTestCompleted();
         }
 
-        return new AuthResponse(
+        AuthResponse response = new AuthResponse(
                 user.getId(),
                 user.getFullName(),
                 user.getEmail(),
                 englishLevel,
                 placementTestCompleted
         );
+
+        // Subscription information
+        response.setSubscriptionType(
+                user.getSubscriptionType().name()
+        );
+
+        response.setSubscriptionStatus(
+                user.getSubscriptionStatus().name()
+        );
+
+        // Generate JWT token
+        String token = jwtService.generateToken(user.getId());
+        response.setToken(token);
+
+        return response;
     }
 
     // Error response
