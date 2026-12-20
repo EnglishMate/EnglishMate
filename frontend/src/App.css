@@ -1,7 +1,5 @@
 
-/* ==============================
-   GLOBAL STYLES
-============================== */
+/* GLOBAL STYLES */
 
 * {
   margin: 0;
@@ -9,14 +7,21 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  max-width: none;
 }
 
 body {
   font-family: Arial, Helvetica, sans-serif;
   background-color: #F8F6FF;
   color: #4a4a4a;
+  overflow-x: hidden;
 }
 
 a {
@@ -26,7 +31,8 @@ a {
 
 .landing-page {
   width: 100%;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: hidden;
   background: #F8F6FF;
 }
 
@@ -467,21 +473,4 @@ a {
   width: auto;
   object-fit: contain;
   mix-blend-mode: normal;
-}
-/* Navbar logo and brand name */
-.navbar .logo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-decoration: none;
-  color: #272757;
-  font-size: 32px;
-  font-weight: 800;
-}
-
-.navbar .logo img {
-  height: 70px;
-  width: auto;
-  object-fit: contain;
-  mix-blend-mode: multiply;
 }
