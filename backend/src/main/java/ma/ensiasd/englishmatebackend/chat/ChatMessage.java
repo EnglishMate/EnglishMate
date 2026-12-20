@@ -3,10 +3,19 @@ package ma.ensiasd.englishmatebackend.chat;
 
 public class ChatMessage {
 
+    private Long id;
     private String sender;
     private String text;
 
     public ChatMessage() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getSender() {
