@@ -212,6 +212,52 @@
   color: #77779F;
 }
 
+/* ORGANISATION : les tailles suivent la hauteur de l'écran */
+
+.sidebar .sidebar-menu {
+  gap: clamp(3px, 1.3vh, 14px);
+}
+
+.sidebar .sidebar-menu a {
+  min-height: clamp(34px, 7.6vh, 76px);
+}
+
+.sidebar .sidebar-menu p.menu-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #8E8EB5;
+}
+
+.sidebar .sidebar-menu p.menu-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar .sidebar-menu p.account-label {
+  margin-top: clamp(8px, 3.2vh, 34px);
+}
+
+.sidebar .sidebar-footer-message {
+  min-height: 17vh;
+  max-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
 /* PETITS ÉCRANS (largeur) */
 
 @media (max-width: 768px) {
@@ -225,8 +271,8 @@
 
 /* PETITS ÉCRANS (hauteur) : évite le scroll */
 
-@media (max-height: 680px) {
-  .sidebar-footer-message {
+@media (max-height: 600px) {
+  .sidebar .sidebar-footer-message {
     display: none;
   }
 }
@@ -239,12 +285,13 @@
   }
 
   .sidebar-logo span,
-  .menu-label,
+  .sidebar .sidebar-menu p.menu-label,
   .sidebar-copyright {
     display: none;
   }
 
-  .sidebar-menu a {
+  .sidebar .sidebar-menu a {
+    min-height: 0;
     padding-top: 3px;
     padding-bottom: 3px;
     font-size: 13px;
