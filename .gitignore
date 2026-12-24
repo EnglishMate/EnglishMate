@@ -1,16 +1,16 @@
 # Dependencies
-**/node_modules/
+node_modules/
+frontend/node_modules/
 
-# Build outputs
-**/target/
-**/dist/
-**/build/
+# Build
+dist/
+frontend/dist/
 
-# IntelliJ IDEA
+# IDE
 .idea/
-**/.idea/
+.vscode/
 
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
 !.env.example
@@ -19,6 +19,6 @@
 *.log
 npm-debug.log*
 
-# Operating system
-.DS_Store
-Thumbs.db
+# Backend
+backend/target/
+backend/.idea/

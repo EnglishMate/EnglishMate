@@ -6,10 +6,12 @@
 
     <persistence-unit name="EnglishMatePU" transaction-type="JTA">
 
+        <!-- Connexion PostgreSQL configurée dans WildFly -->
         <jta-data-source>java:/PostgresDS</jta-data-source>
-
+        <!-- Détection automatique des entités JPA -->
         <exclude-unlisted-classes>false</exclude-unlisted-classes>
 
+        <!-- Configuration Hibernate -->
         <properties>
             <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.show_sql" value="true"/>

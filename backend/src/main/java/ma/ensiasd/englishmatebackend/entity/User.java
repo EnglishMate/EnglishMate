@@ -3,6 +3,8 @@ package ma.ensiasd.englishmatebackend.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 
 @Entity
 @Table(name = "users")
@@ -33,6 +35,20 @@ public class User {
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
+    // Subscription information
+    @Enumerated(EnumType.STRING)
+    @Column(name = "subscription_type", nullable = false, length = 20)
+    private SubscriptionType subscriptionType = SubscriptionType.FREE;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "subscription_status", nullable = false, length = 20)
+    private SubscriptionStatus subscriptionStatus = SubscriptionStatus.ACTIVE;
+
+    @Column(name = "subscription_start")
+    private LocalDateTime subscriptionStart;
+
+    @Column(name = "subscription_end")
+    private LocalDateTime subscriptionEnd;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL,
             orphanRemoval = true, fetch = FetchType.LAZY)
@@ -59,6 +75,13 @@ public class User {
 
         if (provider == null) {
             provider = "LOCAL";
+        }
+        if (subscriptionType == null) {
+            subscriptionType = SubscriptionType.FREE;
+        }
+
+        if (subscriptionStatus == null) {
+            subscriptionStatus = SubscriptionStatus.ACTIVE;
         }
     }
 
@@ -124,6 +147,37 @@ public class User {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+    public SubscriptionType getSubscriptionType() {
+        return subscriptionType;
+    }
+
+    public void setSubscriptionType(SubscriptionType subscriptionType) {
+        this.subscriptionType = subscriptionType;
+    }
+
+    public SubscriptionStatus getSubscriptionStatus() {
+        return subscriptionStatus;
+    }
+
+    public void setSubscriptionStatus(SubscriptionStatus subscriptionStatus) {
+        this.subscriptionStatus = subscriptionStatus;
+    }
+
+    public LocalDateTime getSubscriptionStart() {
+        return subscriptionStart;
+    }
+
+    public void setSubscriptionStart(LocalDateTime subscriptionStart) {
+        this.subscriptionStart = subscriptionStart;
+    }
+
+    public LocalDateTime getSubscriptionEnd() {
+        return subscriptionEnd;
+    }
+
+    public void setSubscriptionEnd(LocalDateTime subscriptionEnd) {
+        this.subscriptionEnd = subscriptionEnd;
     }
 
 }

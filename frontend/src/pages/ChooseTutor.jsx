@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -11,7 +11,7 @@ const tutors = [
         accent: "American",
         personality: "Friendly & energetic",
         description: "A cheerful teacher who makes learning English fun.",
-        image: "/avatars/emma.png"
+        image: "/avatars/Emma.png"
     },
     {
         id: "james",
@@ -19,7 +19,7 @@ const tutors = [
         accent: "British",
         personality: "Professional & calm",
         description: "A confident teacher who helps you speak naturally.",
-        image: "/avatars/james.png"
+        image: "/avatars/James.png"
     },
     {
         id: "sophia",
@@ -27,7 +27,7 @@ const tutors = [
         accent: "American",
         personality: "Friendly & patient",
         description: "A supportive teacher who helps you gain confidence.",
-        image: "/avatars/sophia.png"
+        image: "/avatars/Sophia.png"
     },
     {
         id: "oliver",
@@ -35,7 +35,7 @@ const tutors = [
         accent: "British",
         personality: "Academic & intelligent",
         description: "A thoughtful teacher who helps improve your English.",
-        image: "/avatars/oliver.png"
+        image: "/avatars/Oliver.png"
     }
 ];
 

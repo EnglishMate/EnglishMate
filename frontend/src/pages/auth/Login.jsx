@@ -12,7 +12,7 @@ function Login() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
-    // Connexion classique avec email et mot de passe
+    // Connexion classique
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
@@ -51,6 +51,7 @@ function Login() {
         } catch (err) {
             console.error('Login error:', err);
             setError(err.message || 'Unable to connect to the server.');
+
         } finally {
             setLoading(false);
         }
@@ -67,14 +68,19 @@ function Login() {
 
             setLoading(true);
 
-            const response = await fetch('/api/auth/google', {
+            const googleLoginData = {
+                idToken: credentialResponse.credential
+            };
+
+            console.log('GOOGLE LOGIN:', googleLoginData);
+
+            // Nouvel endpoint Google Login
+            const response = await fetch('/api/auth/google/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                    idToken: credentialResponse.credential
-                })
+                body: JSON.stringify(googleLoginData)
             });
 
             const data = await response.json();
@@ -82,6 +88,12 @@ function Login() {
             if (!response.ok) {
                 throw new Error(
                     data.message || 'Google login failed.'
+                );
+            }
+
+            if (!data.id) {
+                throw new Error(
+                    'User information was not returned by the server.'
                 );
             }
 
@@ -94,9 +106,11 @@ function Login() {
 
         } catch (err) {
             console.error('Google login error:', err);
+
             setError(
                 err.message || 'Unable to connect to the server.'
             );
+
         } finally {
             setLoading(false);
         }
@@ -140,7 +154,10 @@ function Login() {
                         <span>Remember me</span>
                     </label>
 
-                    <Link to="/forgot-password" className="auth-link">
+                    <Link
+                        to="/forgot-password"
+                        className="auth-link"
+                    >
                         Forgot password?
                     </Link>
                 </div>
@@ -171,15 +188,11 @@ function Login() {
                         setError('Google authentication failed.');
                     }}
                     text="continue_with"
-                    shape="rectangular"
+                    shape="pill"
                     theme="outline"
                     size="large"
-                    width="100%"
+                    width="280"
                 />
-            </div>
-
-            <div className="auth-bottom-note">
-                Your learning journey is waiting for you.
             </div>
 
         </AuthLayout>

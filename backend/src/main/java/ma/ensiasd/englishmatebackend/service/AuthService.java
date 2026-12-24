@@ -24,6 +24,10 @@ public class AuthService {
     @PersistenceContext(unitName = "EnglishMatePU")
     private EntityManager em;
 
+    // ==========================================
+    // LOCAL REGISTRATION
+    // ==========================================
+
     @Transactional
     public User register(RegisterRequest request) {
 
@@ -48,10 +52,13 @@ public class AuthService {
         ).setParameter("email", email).getSingleResult();
 
         if (count > 0) {
-            throw new IllegalArgumentException("This email is already registered.");
+            throw new IllegalArgumentException(
+                    "This email is already registered."
+            );
         }
 
         User user = new User();
+
         user.setFullName(request.getFullName().trim());
         user.setEmail(email);
 
@@ -71,24 +78,34 @@ public class AuthService {
         return user;
     }
 
+    // ==========================================
+    // LOCAL LOGIN
+    // ==========================================
+
+    @Transactional
     public User login(String email, String password) {
 
         if (email == null || email.trim().isEmpty()
                 || password == null || password.isEmpty()) {
-            throw new IllegalArgumentException("Email and password are required.");
+
+            throw new IllegalArgumentException(
+                    "Email and password are required."
+            );
         }
 
         String normalizedEmail = email.trim().toLowerCase();
 
         List<User> users = em.createQuery(
-                        "SELECT u FROM User u WHERE u.email = :email",
+                        "SELECT u FROM User u LEFT JOIN FETCH u.learningProfile WHERE u.email = :email",
                         User.class
                 )
                 .setParameter("email", normalizedEmail)
                 .getResultList();
 
         if (users.isEmpty()) {
-            throw new IllegalArgumentException("Invalid email or password.");
+            throw new IllegalArgumentException(
+                    "Invalid email or password."
+            );
         }
 
         User user = users.get(0);
@@ -98,23 +115,48 @@ public class AuthService {
                 password,
                 user.getPasswordHash()
         )) {
-            throw new IllegalArgumentException("Invalid email or password.");
+
+            throw new IllegalArgumentException(
+                    "Invalid email or password."
+            );
         }
 
         return user;
     }
 
+    // ==========================================
     // GOOGLE AUTHENTICATION
+    // ==========================================
+
     @Transactional
     public User googleLogin(
             String idToken,
-            RegisterRequest.LearningProfileRequest profileRequest) {
+            RegisterRequest.LearningProfileRequest profileRequest,
+            String action) {
 
         if (idToken == null || idToken.trim().isEmpty()) {
-            throw new IllegalArgumentException("Google token is required.");
+            throw new IllegalArgumentException(
+                    "Google token is required."
+            );
+        }
+
+        if (action == null || action.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Google authentication action is required."
+            );
+        }
+
+        action = action.trim().toUpperCase();
+
+        if (!action.equals("LOGIN") && !action.equals("REGISTER")) {
+            throw new IllegalArgumentException(
+                    "Invalid Google authentication action."
+            );
         }
 
         try {
+
+            // Verify Google token
             TokenVerifier verifier = TokenVerifier.newBuilder()
                     .setAudience(GOOGLE_CLIENT_ID)
                     .build();
@@ -127,7 +169,10 @@ public class AuthService {
 
             if (!"https://accounts.google.com".equals(issuer)
                     && !"accounts.google.com".equals(issuer)) {
-                throw new IllegalArgumentException("Invalid Google token issuer.");
+
+                throw new IllegalArgumentException(
+                        "Invalid Google token issuer."
+                );
             }
 
             String googleId = payload.getSubject();
@@ -139,8 +184,10 @@ public class AuthService {
                     String.valueOf(payload.get("email_verified"))
             );
 
-            if (googleId == null || email == null
+            if (googleId == null
+                    || email == null
                     || !emailVerified) {
+
                 throw new IllegalArgumentException(
                         "Google email is missing or not verified."
                 );
@@ -148,41 +195,79 @@ public class AuthService {
 
             email = email.trim().toLowerCase();
 
-            // Search by Google ID first
+            // ======================================
+            // 1. SEARCH BY GOOGLE ID
+            // ======================================
+
             List<User> googleUsers = em.createQuery(
-                    "SELECT u FROM User u WHERE u.googleId = :googleId",
-                    User.class
-            ).setParameter("googleId", googleId).getResultList();
+                            "SELECT u FROM User u LEFT JOIN FETCH u.learningProfile WHERE u.googleId = :googleId",
+                            User.class
+                    )
+                    .setParameter("googleId", googleId)
+                    .getResultList();
 
             if (!googleUsers.isEmpty()) {
-                return googleUsers.get(0);
+
+                User existingUser = googleUsers.get(0);
+
+                if (action.equals("LOGIN")) {
+
+                    // Existing Google account: login allowed
+                    return existingUser;
+
+                } else {
+
+                    // Account already exists: registration refused
+                    throw new IllegalArgumentException(
+                            "This Google account is already registered. Please log in."
+                    );
+                }
             }
 
-            // Search by email
+            // ======================================
+            // 2. SEARCH BY EMAIL
+            // ======================================
+
             List<User> emailUsers = em.createQuery(
-                    "SELECT u FROM User u WHERE u.email = :email",
-                    User.class
-            ).setParameter("email", email).getResultList();
+                            "SELECT u FROM User u LEFT JOIN FETCH u.learningProfile WHERE u.email = :email",
+                            User.class
+                    )
+                    .setParameter("email", email)
+                    .getResultList();
 
             if (!emailUsers.isEmpty()) {
 
-                User existingUser = emailUsers.get(0);
+                if (action.equals("LOGIN")) {
 
-                if (existingUser.getGoogleId() != null
-                        && !existingUser.getGoogleId().equals(googleId)) {
                     throw new IllegalArgumentException(
-                            "This email is already linked to another Google account."
+                            "An account with this email already exists. Please use your original login method."
+                    );
+
+                } else {
+
+                    throw new IllegalArgumentException(
+                            "An account with this email already exists. Please log in."
                     );
                 }
-
-                // Link the verified Google account to the existing user
-                existingUser.setGoogleId(googleId);
-                existingUser.setPicture(picture);
-
-                return existingUser;
             }
 
-            // Create a new Google user
+            // ======================================
+            // 3. NO ACCOUNT FOUND
+            // ======================================
+
+            if (action.equals("LOGIN")) {
+
+                // Login must never create an account
+                throw new IllegalArgumentException(
+                        "No account found with this Google account. Please sign up first."
+                );
+            }
+
+            // ======================================
+            // 4. CREATE NEW GOOGLE ACCOUNT
+            // Only REGISTER can reach this section
+            // ======================================
+
             User user = new User();
 
             user.setFullName(name != null ? name : email);
@@ -198,11 +283,17 @@ public class AuthService {
             return user;
 
         } catch (TokenVerifier.VerificationException e) {
-            throw new IllegalArgumentException("Invalid or expired Google token.");
+
+            throw new IllegalArgumentException(
+                    "Invalid or expired Google token."
+            );
         }
     }
 
-    // Create the learning profile
+    // ==========================================
+    // CREATE LEARNING PROFILE
+    // ==========================================
+
     private void createLearningProfile(
             User user,
             RegisterRequest.LearningProfileRequest profileRequest) {

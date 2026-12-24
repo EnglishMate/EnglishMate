@@ -1,5 +1,8 @@
+
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
+
 import AuthLayout from '../../components/auth/AuthLayout';
 import PasswordInput from '../../components/auth/PasswordInput';
 
@@ -13,13 +16,12 @@ function Register() {
     // Récupérer les réponses du questionnaire SignupFlow
     const answers = location.state?.learningProfile || {};
 
+    // Inscription classique
     const handleSubmit = async (e) => {
         e.preventDefault();
-
         setError('');
 
-        const form = e.currentTarget;
-        const formData = new FormData(form);
+        const formData = new FormData(e.currentTarget);
 
         const password = formData.get('password');
         const confirmPassword = formData.get('confirmPassword');
@@ -33,7 +35,6 @@ function Register() {
             fullName: formData.get('fullName'),
             email: formData.get('email'),
             password: password,
-
             learningProfile: {
                 learningGoal: answers[0] || '',
                 learningReason: answers[1] || '',
@@ -61,22 +62,86 @@ function Register() {
                 throw new Error(data.message || 'Registration failed.');
             }
 
-            // Vérifier que le backend a retourné l'identifiant
             if (!data.id) {
-                throw new Error('User information was not returned by the server.');
+                throw new Error(
+                    'User information was not returned by the server.'
+                );
             }
 
-            // Enregistrer l'utilisateur
             localStorage.setItem(
                 'englishmate_user',
                 JSON.stringify(data)
             );
 
-            // Rediriger vers le test de niveau
             navigate('/placement-test');
 
         } catch (err) {
             console.error('Registration error:', err);
+            setError(err.message || 'Unable to connect to the server.');
+
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    // Inscription avec Google
+    const handleGoogleSuccess = async (credentialResponse) => {
+        setError('');
+
+        try {
+            if (!credentialResponse.credential) {
+                throw new Error('Google authentication failed.');
+            }
+
+            setLoading(true);
+
+            const googleRegisterData = {
+                idToken: credentialResponse.credential,
+                learningProfile: {
+                    learningGoal: answers[0] || '',
+                    learningReason: answers[1] || '',
+                    learningStyle: answers[2] || '',
+                    ageRange: answers[3] || '',
+                    nativeLanguage: answers[4] || '',
+                    practiceTime: answers[5] || ''
+                }
+            };
+
+            console.log('GOOGLE REGISTER:', googleRegisterData);
+
+            // Nouvel endpoint Google Register
+            const response = await fetch('/api/auth/google/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(googleRegisterData)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || 'Google registration failed.'
+                );
+            }
+
+            if (!data.id) {
+                throw new Error(
+                    'User information was not returned by the server.'
+                );
+            }
+
+            localStorage.setItem(
+                'englishmate_user',
+                JSON.stringify(data)
+            );
+
+            // Nouveau compte : passer le placement test
+            navigate('/placement-test');
+
+        } catch (err) {
+            console.error('Google registration error:', err);
 
             setError(
                 err.message || 'Unable to connect to the server.'
@@ -121,28 +186,41 @@ function Register() {
                     />
                 </div>
 
-                <div className="form-group">
-                    <label htmlFor="registerPassword">Password</label>
-                    <PasswordInput
-                        id="registerPassword"
-                        name="password"
-                        placeholder="Create a password"
-                        autoComplete="new-password"
-                    />
-                </div>
+                <div className="form-row">
+                    <div className="form-group">
+                        <label htmlFor="registerPassword">
+                            Password
+                        </label>
 
-                <div className="form-group">
-                    <label htmlFor="confirmPassword">Confirm password</label>
-                    <PasswordInput
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        placeholder="Confirm your password"
-                        autoComplete="new-password"
-                    />
+                        <PasswordInput
+                            id="registerPassword"
+                            name="password"
+                            placeholder="Create"
+                            autoComplete="new-password"
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="confirmPassword">
+                            Confirm
+                        </label>
+
+                        <PasswordInput
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Repeat"
+                            autoComplete="new-password"
+                        />
+                    </div>
                 </div>
 
                 <label className="terms-option">
-                    <input type="checkbox" name="terms" required />
+                    <input
+                        type="checkbox"
+                        name="terms"
+                        required
+                    />
+
                     <span>
                         I agree to the <Link to="/terms">Terms of Service</Link> and
                         <Link to="/privacy"> Privacy Policy</Link>.
@@ -163,6 +241,25 @@ function Register() {
                 </button>
 
             </form>
+
+            <div className="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <div className="google-login-container">
+                <GoogleLogin
+                    onSuccess={handleGoogleSuccess}
+                    onError={() => {
+                        setError('Google authentication failed.');
+                    }}
+                    text="signup_with"
+                    shape="pill"
+                    theme="outline"
+                    size="large"
+                    width="280"
+                />
+            </div>
+
         </AuthLayout>
     );
 }

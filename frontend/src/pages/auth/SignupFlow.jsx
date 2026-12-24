@@ -252,6 +252,7 @@ function SignupFlow() {
     };
 
     // Inscription / connexion avec Google
+
     const handleGoogleSuccess = async (credentialResponse) => {
         setGoogleError('');
 
@@ -275,7 +276,7 @@ function SignupFlow() {
                 }
             };
 
-            const response = await fetch('/api/auth/google', {
+            const response = await fetch('/api/auth/google/register', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -283,7 +284,15 @@ function SignupFlow() {
                 body: JSON.stringify(googleData)
             });
 
-            const data = await response.json();
+            const responseText = await response.text();
+
+            let data;
+
+            try {
+                data = responseText ? JSON.parse(responseText) : {};
+            } catch {
+                throw new Error('Invalid server response. Please try again.');
+            }
 
             if (!response.ok) {
                 throw new Error(
@@ -309,6 +318,7 @@ function SignupFlow() {
             setGoogleLoading(false);
         }
     };
+
 
     const handleGoogleError = () => {
         setGoogleError(

@@ -1,0 +1,802 @@
+
+/* ========================================
+   GLOBAL PAGE
+======================================== */
+
+.offers-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px;
+  color: #4A4A4A;
+  background: #F8F6FF;
+  box-sizing: border-box;
+}
+
+.offers-page button {
+  font-family: inherit;
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.offers-hero {
+  text-align: center;
+  max-width: 750px;
+  margin: 10px auto 45px;
+}
+
+.offers-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #505081;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+.offers-hero h1 {
+  color: #272757;
+  font-size: 38px;
+  margin: 18px 0;
+}
+
+.offers-hero p,
+.pricing-heading p {
+  color: #505081;
+  line-height: 1.7;
+}
+
+/* ========================================
+   CURRENT SUBSCRIPTION CARD
+======================================== */
+
+.subscription-card {
+  max-width: 850px;
+  margin: 0 auto 65px;
+  padding: 28px 32px;
+  background: #FFFFFF;
+  border: 1px solid #CBCBCB;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(39, 39, 87, 0.06);
+  box-sizing: border-box;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.subscription-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(39, 39, 87, 0.10);
+}
+
+.subscription-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #E8E8F0;
+}
+
+.subscription-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E8E8F0;
+  color: #272757;
+  border-radius: 14px;
+}
+
+.subscription-heading {
+  flex: 1;
+}
+
+.subscription-heading h2 {
+  color: #272757;
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.subscription-heading p {
+  color: #8686AC;
+  font-size: 13px;
+  margin: 0;
+}
+
+.subscription-status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.status-active {
+  color: #26734D;
+  background: #E4F5EC;
+}
+
+.status-expired {
+  color: #A33B3B;
+  background: #FBEAEA;
+}
+
+.subscription-plan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 0;
+}
+
+.subscription-label {
+  color: #8686AC;
+  font-size: 13px;
+}
+
+.subscription-plan h3 {
+  color: #272757;
+  font-size: 24px;
+  margin: 7px 0 0;
+}
+
+.subscription-price {
+  color: #272757;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.subscription-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid #E8E8F0;
+}
+
+.subscription-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #8686AC;
+}
+
+.subscription-detail-item svg {
+  flex-shrink: 0;
+  color: #505081;
+}
+
+.subscription-detail-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.subscription-detail-item span {
+  color: #8686AC;
+  font-size: 12px;
+}
+
+.subscription-detail-item strong {
+  color: #272757;
+  font-size: 14px;
+}
+
+.subscription-loading {
+  color: #505081;
+  text-align: center;
+  padding: 25px 0;
+}
+
+.subscription-error {
+  max-width: 850px;
+  margin: -40px auto 25px;
+  padding: 13px 17px;
+  color: #A33B3B;
+  background: #FBEAEA;
+  border: 1px solid #EFCACA;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.subscription-success {
+  max-width: 850px;
+  margin: -40px auto 25px;
+  padding: 13px 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #26734D;
+  background: #E4F5EC;
+  border: 1px solid #C6E9D5;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.subscription-success svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   PRICING SECTION
+======================================== */
+
+.pricing-section {
+  margin: 0 auto;
+}
+
+.pricing-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.pricing-heading h2 {
+  color: #272757;
+  font-size: 27px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  gap: 28px;
+}
+
+.pricing-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #CBCBCB;
+  border-radius: 18px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(39, 39, 87, 0.10);
+}
+
+.pricing-card h3 {
+  color: #272757;
+  font-size: 23px;
+  margin: 0 0 10px;
+}
+
+.plan-description {
+  color: #505081;
+  min-height: 45px;
+  line-height: 1.5;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 20px 0 5px;
+}
+
+.price {
+  color: #272757;
+  font-size: 42px;
+  font-weight: 800;
+}
+
+.price-period {
+  color: #505081;
+}
+
+.billing-info {
+  color: #8686AC;
+  font-size: 14px;
+}
+
+.savings-badge {
+  align-self: flex-start;
+  background: #E8E8F0;
+  color: #272757;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 8px 0 15px;
+}
+
+.plan-button {
+  margin-top: auto;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #272757;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.plan-button:hover:not(:disabled) {
+  background: #505081;
+  transform: translateY(-2px);
+}
+
+.plan-button:disabled {
+  background: #8686AC;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.featured-plan {
+  border: 2px solid #8686AC;
+}
+
+.popular-badge {
+  position: absolute;
+  top: -13px;
+  right: 22px;
+  background: #272757;
+  color: #FFFFFF;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   PREMIUM FEATURES
+======================================== */
+
+.premium-features {
+  max-width: 950px;
+  margin: 75px auto;
+}
+
+.premium-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.premium-feature {
+  background: #FFFFFF;
+  border: 1px solid #CBCBCB;
+  border-radius: 14px;
+  padding: 24px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.premium-feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(39, 39, 87, 0.08);
+}
+
+.premium-feature svg {
+  color: #505081;
+}
+
+.premium-feature h3 {
+  color: #272757;
+  margin-bottom: 8px;
+}
+
+.premium-feature p {
+  color: #505081;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.features-list {
+  list-style: none;
+  padding: 25px;
+  margin: 25px auto 0;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.features-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #505081;
+  font-size: 14px;
+}
+
+.features-list svg {
+  color: #8686AC;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   BOTTOM SECTION
+======================================== */
+
+.offers-bottom {
+  text-align: center;
+  background: #E8E8F0;
+  border-radius: 18px;
+  padding: 40px 20px;
+  margin-top: 60px;
+}
+
+.offers-bottom h2 {
+  color: #272757;
+}
+
+.offers-bottom p {
+  color: #505081;
+}
+
+/* ========================================
+   SUBSCRIPTION CONFIRMATION MODAL
+======================================== */
+
+.subscription-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(39, 39, 87, 0.55);
+  backdrop-filter: blur(5px);
+  animation: modalFadeIn 0.2s ease;
+  box-sizing: border-box;
+}
+
+.subscription-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 35px;
+  background: #FFFFFF;
+  border: 1px solid #E8E8F0;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(39, 39, 87, 0.2);
+  text-align: center;
+  animation: modalSlideUp 0.25s ease;
+  box-sizing: border-box;
+}
+
+.modal-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #E8E8F0;
+  color: #505081;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-close:hover:not(:disabled) {
+  background: #D8D8E8;
+}
+
+.modal-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E8E8F0;
+  color: #272757;
+  border-radius: 17px;
+}
+
+.subscription-modal h2 {
+  color: #272757;
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+.modal-description {
+  color: #505081;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.modal-plan-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 18px;
+  background: #F8F6FF;
+  border: 1px solid #E8E8F0;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.modal-plan-summary span {
+  color: #505081;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal-plan-summary strong {
+  color: #272757;
+  font-size: 17px;
+}
+
+.modal-notice {
+  padding: 12px;
+  margin-bottom: 22px;
+  background: #E8E8F0;
+  border-radius: 9px;
+  color: #505081;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.subscription-modal .subscription-error {
+  margin: 0 0 15px;
+  text-align: left;
+}
+
+.modal-confirm-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #272757;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.modal-confirm-button:hover:not(:disabled) {
+  background: #505081;
+  transform: translateY(-2px);
+}
+
+.modal-confirm-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.modal-cancel-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #CBCBCB;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #505081;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-cancel-button:hover:not(:disabled) {
+  background: #F8F6FF;
+}
+
+.modal-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 700px) {
+  .offers-page {
+    padding: 25px 16px;
+  }
+
+  .offers-hero h1 {
+    font-size: 29px;
+  }
+
+  .subscription-card {
+    padding: 22px 18px;
+  }
+
+  .subscription-card-header {
+    flex-wrap: wrap;
+  }
+
+  .subscription-heading h2 {
+    font-size: 17px;
+  }
+
+  .subscription-status {
+    margin-left: auto;
+  }
+
+  .subscription-plan {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .subscription-details {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-grid,
+  .premium-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-list {
+    grid-template-columns: 1fr;
+  }
+
+  .subscription-modal {
+    padding: 30px 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .subscription-card-header {
+    gap: 10px;
+  }
+
+  .subscription-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .subscription-status {
+    font-size: 10px;
+  }
+
+  .price {
+    font-size: 36px;
+  }
+}
+
+/* ========================================
+   PAYMENT FORM
+======================================== */
+
+.payment-modal {
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.payment-modal .modal-description {
+  margin-bottom: 20px;
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  text-align: left;
+}
+
+.payment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.payment-field label {
+  color: #272757;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.payment-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #CBCBCB;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #272757;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.payment-field input::placeholder {
+  color: #A5A5B8;
+}
+
+.payment-field input:focus {
+  border-color: #505081;
+  box-shadow: 0 0 0 3px rgba(80, 80, 129, 0.12);
+}
+
+.payment-field input:invalid:not(:placeholder-shown) {
+  border-color: #C75A5A;
+}
+
+.payment-fields-row {
+  display: flex;
+  gap: 15px;
+}
+
+.payment-demo-notice {
+  padding: 13px 15px;
+  background: #E8E8F0;
+  border: 1px solid #CBCBCB;
+  border-radius: 10px;
+}
+
+.payment-demo-notice strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #272757;
+  font-size: 13px;
+}
+
+.payment-demo-notice p {
+  margin: 0;
+  color: #505081;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.payment-form .subscription-error {
+  margin: 0;
+}
+
+.payment-form .modal-confirm-button {
+  margin-top: 3px;
+}
+
+@media (max-width: 400px) {
+  .payment-fields-row {
+    flex-direction: column;
+  }
+
+  .payment-modal {
+    padding: 28px 18px;
+  }
+}
+

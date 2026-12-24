@@ -1,0 +1,725 @@
+/* ===== Thème ===== */
+
+.progress-page {
+    --ink: #272757;
+    --primary: #505081;
+    --soft: #8686ac;
+    --muted: #77778f;
+    --line: #ebeaf5;
+    --tint: #f6f5fd;
+    --accent: #7c6fe0;
+    --shadow: 0 10px 30px rgba(39, 39, 87, 0.07);
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
+    gap: 24px;
+    color: var(--ink);
+}
+
+.progress-page button {
+    font-family: inherit;
+}
+
+.progress-page button:focus-visible {
+    outline: 3px solid rgba(124, 111, 224, 0.5);
+    outline-offset: 2px;
+}
+
+/* ===== En-tête ===== */
+
+.progress-header {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.progress-label {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: #edebfb;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.progress-header h1 {
+    margin: 12px 0 6px;
+    font-size: 34px;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+}
+
+.progress-header > div:first-child > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.progress-header-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+}
+
+.current-level-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 150px;
+    padding: 24px 26px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #272757 0%, #47477f 60%, #6d63b5 100%);
+    color: white;
+    box-shadow: 0 14px 30px rgba(39, 39, 87, 0.25);
+}
+
+/* Cercles décoratifs */
+.current-level-card::before,
+.current-level-card::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.current-level-card::before {
+    width: 180px;
+    height: 180px;
+    top: -70px;
+    right: -40px;
+}
+
+.current-level-card::after {
+    width: 90px;
+    height: 90px;
+    bottom: -35px;
+    right: 90px;
+}
+
+.current-level-card span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #d8d8ec;
+}
+
+.current-level-card strong {
+    margin: 4px 0;
+    font-size: 46px;
+    line-height: 1.1;
+}
+
+.current-level-card p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.current-level-card small {
+    margin-top: 6px;
+    color: #d0d0e8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.take-test-button {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 150px;
+    padding: 24px;
+    border: none;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #8b7cf0, #6a5bcb);
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(124, 111, 224, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.take-test-button::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -35px;
+    bottom: -55px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+
+.take-test-button svg {
+    box-sizing: content-box;
+    width: 28px;
+    height: 28px;
+    padding: 14px;
+    border-radius: 18px;
+    background: white;
+    color: #6a5bcb;
+}
+
+.take-test-button span {
+    padding: 8px 20px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.take-test-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(124, 111, 224, 0.45);
+}
+
+/* ===== Sections ===== */
+
+.level-section,
+.time-section {
+    min-width: 0;
+    padding: 26px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.progress-section-heading {
+    margin-bottom: 22px;
+}
+
+.progress-section-heading h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.progress-section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ===== Prochain objectif ===== */
+
+.next-goal-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 18px;
+    border: 1px solid #e2dff7;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #f3f1ff, #fbfaff);
+}
+
+.next-goal-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 6px 14px rgba(124, 111, 224, 0.35);
+}
+
+.next-goal-content {
+    min-width: 0;
+}
+
+.next-goal-content > span {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.next-goal-content h3 {
+    margin: 5px 0;
+    font-size: 17px;
+    color: var(--ink);
+}
+
+.next-goal-content p {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.next-goal-content small {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ===== Parcours des niveaux ===== */
+
+.level-path {
+    display: flex;
+    flex-direction: column;
+}
+
+.level-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 98px;
+}
+
+.level-connector {
+    position: absolute;
+    left: 22px;
+    top: -50%;
+    width: 4px;
+    height: 100%;
+    background: #e4e3ec;
+}
+
+.connector-unlocked {
+    background: linear-gradient(#8686ac, #7c6fe0);
+}
+
+.level-node {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.level-node:hover {
+    transform: scale(1.1);
+}
+
+.level-node strong {
+    font-size: 12px;
+    line-height: 1;
+}
+
+.level-node svg {
+    width: 13px;
+    height: 13px;
+}
+
+.level-unlocked {
+    background: #edebfb;
+    color: var(--primary);
+    border-color: var(--soft);
+}
+
+.level-locked {
+    background: #f4f4f7;
+    color: #9d9dac;
+    border-color: #dfdfe7;
+}
+
+.level-current {
+    background: var(--ink);
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 6px rgba(124, 111, 224, 0.2);
+}
+
+.current-level-badge {
+    position: absolute;
+    left: 50%;
+    top: -23px;
+    transform: translateX(-50%);
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: white;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.level-details {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 5px 8px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.level-details > strong {
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.level-details .level-status {
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #f1f1f6;
+    color: #707086;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.level-details p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #85859b;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.level-unlocked + .level-details .level-status {
+    background: #edebfb;
+    color: var(--primary);
+}
+
+.level-current + .level-details {
+    background: var(--tint);
+    border-color: #bdb7ee;
+}
+
+.level-current + .level-details .level-status {
+    background: var(--ink);
+    color: white;
+}
+
+.locked-level-message {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid #f3dfb4;
+    border-radius: 14px;
+    background: #fff9ec;
+}
+
+.locked-level-message strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.locked-level-message p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.locked-level-message button {
+    display: flex;
+    flex-shrink: 0;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+/* ===== Temps de pratique ===== */
+
+.time-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.time-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 12px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #f1efff, #e8e6f8);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.time-card:nth-child(2) {
+    background: linear-gradient(160deg, #eef4ff, #e3e9fa);
+}
+
+.time-card:hover {
+    transform: translateY(-4px);
+}
+
+.time-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: white;
+    color: var(--accent);
+    box-shadow: 0 6px 14px rgba(39, 39, 87, 0.12);
+}
+
+.time-card span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.time-card strong {
+    display: block;
+    margin: 6px 0 4px;
+    font-size: 25px;
+    color: var(--ink);
+}
+
+.time-card p {
+    margin: 0;
+    color: #85859b;
+    font-size: 11px;
+}
+
+/* ===== Calendrier ===== */
+
+.activity-calendar {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fbfaff;
+}
+
+.calendar-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.calendar-header > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+}
+
+.calendar-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.calendar-navigation strong {
+    font-size: 14px;
+}
+
+.calendar-navigation button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: white;
+    color: var(--primary);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.calendar-navigation button:hover {
+    background: var(--ink);
+    color: white;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    text-align: center;
+}
+
+.calendar-weekday {
+    padding: 6px 0;
+    color: #85859b;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.calendar-day {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: white;
+    color: var(--primary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.calendar-day:not(:disabled):hover {
+    background: #edebfb;
+    transform: scale(1.08);
+}
+
+.calendar-day.empty-day {
+    visibility: hidden;
+}
+
+.calendar-day.has-activity {
+    background: #ddd8fa;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.calendar-day.has-activity::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.calendar-day.today-day {
+    border: 2px solid var(--accent);
+    font-weight: 700;
+}
+
+.calendar-day.selected-day,
+.calendar-day.selected-day:not(:disabled):hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+    box-shadow: 0 5px 12px rgba(39, 39, 87, 0.3);
+}
+
+.calendar-day.selected-day::after {
+    background: white;
+}
+
+.selected-day-details {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    background: white;
+}
+
+.selected-day-details > strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.selected-day-details p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ===== Chargement et erreurs ===== */
+
+.progress-loading,
+.progress-error {
+    grid-column: 1 / -1;
+    padding: 40px;
+    text-align: center;
+    color: #77778f;
+}
+
+.progress-error {
+    color: #c0392b;
+}
+
+.selected-day-details p.progress-error {
+    padding: 0;
+    color: #c0392b;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 850px) {
+    .progress-page {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .progress-header-actions,
+    .time-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .level-section,
+    .time-section {
+        padding: 20px 14px;
+    }
+
+    .level-item {
+        gap: 12px;
+        height: 112px;
+    }
+
+    .activity-calendar {
+        padding: 14px 10px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progress-page * {
+        transition: none !important;
+    }
+}

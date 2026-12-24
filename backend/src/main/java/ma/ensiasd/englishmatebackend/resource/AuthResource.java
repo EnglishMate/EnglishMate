@@ -7,9 +7,11 @@ import ma.ensiasd.englishmatebackend.dto.GoogleAuthRequest;
 import ma.ensiasd.englishmatebackend.dto.AuthResponse;
 
 import ma.ensiasd.englishmatebackend.service.AuthService;
+import ma.ensiasd.englishmatebackend.service.JwtService;
+
 import ma.ensiasd.englishmatebackend.entity.User;
 import ma.ensiasd.englishmatebackend.entity.LearningProfile;
-import ma.ensiasd.englishmatebackend.service.JwtService;
+
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
@@ -25,13 +27,23 @@ public class AuthResource {
 
     @Inject
     private AuthService authService;
+
     @Inject
     private JwtService jwtService;
-    // Register
+
+    // =========================
+    // NORMAL REGISTER
+    // =========================
     @POST
     @Path("/register")
     public Response register(RegisterRequest request) {
         try {
+            if (request == null) {
+                throw new IllegalArgumentException(
+                        "Registration data is required."
+                );
+            }
+
             User user = authService.register(request);
 
             return Response.status(Response.Status.CREATED)
@@ -45,7 +57,9 @@ public class AuthResource {
         }
     }
 
-    // Login
+    // =========================
+    // NORMAL LOGIN
+    // =========================
     @POST
     @Path("/login")
     public Response login(LoginRequest request) {
@@ -70,52 +84,111 @@ public class AuthResource {
         }
     }
 
-    // Google authentication
+    // =========================
+    // GOOGLE REGISTER
+    // =========================
     @POST
-    @Path("/google")
+    @Path("/google/register")
+    public Response googleRegister(GoogleAuthRequest request) {
+        return processGoogleAuth(request, "REGISTER");
+    }
+
+    // =========================
+    // GOOGLE LOGIN
+    // =========================
+    @POST
+    @Path("/google/login")
     public Response googleLogin(GoogleAuthRequest request) {
+        return processGoogleAuth(request, "LOGIN");
+    }
+
+    // =========================
+    // PROCESS GOOGLE AUTH
+    // =========================
+    private Response processGoogleAuth(
+            GoogleAuthRequest request,
+            String action) {
+
         try {
-            if (request == null) {
+            if (request == null ||
+                    request.getIdToken() == null ||
+                    request.getIdToken().isBlank()) {
+
                 throw new IllegalArgumentException(
                         "Google authentication data is required."
                 );
             }
 
+            System.out.println("========== GOOGLE AUTH DEBUG ==========");
+            System.out.println("ACTION: " + action);
+            System.out.println("ID TOKEN RECEIVED: true");
+            System.out.println("=======================================");
+
             User user = authService.googleLogin(
                     request.getIdToken(),
-                    request.getLearningProfile()
+                    request.getLearningProfile(),
+                    action
             );
 
             return Response.ok(createAuthResponse(user)).build();
 
         } catch (IllegalArgumentException e) {
+
+            System.out.println("GOOGLE AUTH ERROR: " + e.getMessage());
+
             return Response.status(Response.Status.UNAUTHORIZED)
                     .entity(new ErrorResponse(e.getMessage()))
                     .build();
         }
     }
 
-    // Build authentication response
+    // =========================
+    // BUILD AUTH RESPONSE
+    // =========================
     private AuthResponse createAuthResponse(User user) {
 
         LearningProfile profile = user.getLearningProfile();
+
+        String englishLevel = null;
+        boolean placementTestCompleted = false;
+        String nativeLanguage = null;
+
+        if (profile != null) {
+            englishLevel = profile.getEnglishLevel();
+            placementTestCompleted =
+                    profile.isPlacementTestCompleted();
+            nativeLanguage = profile.getNativeLanguage();
+        }
 
         AuthResponse response = new AuthResponse(
                 user.getId(),
                 user.getFullName(),
                 user.getEmail(),
-                profile != null ? profile.getEnglishLevel() : null,
-                profile != null && profile.isPlacementTestCompleted()
+                englishLevel,
+                placementTestCompleted
         );
 
-        // Generate JWT for the authenticated user
-        String token = jwtService.generateToken(user.getId());
+        response.setNativeLanguage(nativeLanguage);
 
+        response.setSubscriptionType(
+                user.getSubscriptionType().name()
+        );
+
+        response.setSubscriptionStatus(
+                user.getSubscriptionStatus().name()
+        );
+
+        response.setPicture(user.getPicture());
+
+        String token = jwtService.generateToken(user.getId());
         response.setToken(token);
 
         return response;
     }
-    // Error response
+
+    // =========================
+    // ERROR RESPONSE
+    // =========================
     public static class ErrorResponse {
 
         public String message;

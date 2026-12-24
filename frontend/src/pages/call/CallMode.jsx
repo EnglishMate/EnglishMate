@@ -1,5 +1,4 @@
-
-import { useState, useRef, useEffect } from "react";
+﻿import { useState, useRef, useEffect } from "react";
 import { GoogleGenAI } from "@google/genai";
 import {
     Phone,
@@ -10,6 +9,7 @@ import {
     Check,
     PhoneCall
 } from "lucide-react";
+import { usePracticeTracker } from "../../components/PracticeTracker";
 import { useNavigate } from "react-router-dom";
 import "../../styles/CallMode.css";
 
@@ -55,6 +55,9 @@ const tutors = [
 function CallMode() {
     const navigate = useNavigate();
 
+    // Practice tracker
+    const { setCallActive } = usePracticeTracker();
+
     const [selectedTutor, setSelectedTutor] = useState(() => {
         try {
             const savedTutor = JSON.parse(
@@ -69,6 +72,16 @@ function CallMode() {
     });
 
     const [isCalling, setIsCalling] = useState(false);
+
+    // Inform the practice tracker when the call is active
+    useEffect(() => {
+        setCallActive(isCalling);
+
+        return () => {
+            setCallActive(false);
+        };
+    }, [isCalling, setCallActive]);
+
     const [isMicActive, setIsMicActive] = useState(false);
     const [isConnecting, setIsConnecting] = useState(false);
     const [isAiSpeaking, setIsAiSpeaking] = useState(false);

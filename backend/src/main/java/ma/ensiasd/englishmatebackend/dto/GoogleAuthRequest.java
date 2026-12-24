@@ -4,9 +4,15 @@ package ma.ensiasd.englishmatebackend.dto;
 public class GoogleAuthRequest {
 
     private String idToken;
-
+    private String action;
     private RegisterRequest.LearningProfileRequest learningProfile;
+    public String getAction() {
+        return action;
+    }
 
+    public void setAction(String action) {
+        this.action = action;
+    }
     public GoogleAuthRequest() {
     }
 

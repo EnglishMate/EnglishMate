@@ -9,7 +9,10 @@ public class AuthResponse {
     private String englishLevel;
     private boolean placementTestCompleted;
     private String token;
-
+    private String subscriptionType;
+    private String subscriptionStatus;
+    private String nativeLanguage;
+    private String picture;
     public AuthResponse() {
     }
 
@@ -46,7 +49,13 @@ public class AuthResponse {
     public String getEmail() {
         return email;
     }
+    public String getPicture() {
+        return picture;
+    }
 
+    public void setPicture(String picture) {
+        this.picture = picture;
+    }
     public void setEmail(String email) {
         this.email = email;
     }
@@ -73,5 +82,27 @@ public class AuthResponse {
 
     public void setToken(String token) {
         this.token = token;
+    }
+    public String getSubscriptionType() {
+        return subscriptionType;
+    }
+
+    public void setSubscriptionType(String subscriptionType) {
+        this.subscriptionType = subscriptionType;
+    }
+
+    public String getSubscriptionStatus() {
+        return subscriptionStatus;
+    }
+
+    public void setSubscriptionStatus(String subscriptionStatus) {
+        this.subscriptionStatus = subscriptionStatus;
+    }
+    public String getNativeLanguage() {
+        return nativeLanguage;
+    }
+
+    public void setNativeLanguage(String nativeLanguage) {
+        this.nativeLanguage = nativeLanguage;
     }
 }
