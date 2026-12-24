@@ -7,7 +7,7 @@
     <persistence-unit name="EnglishMatePU" transaction-type="JTA">
 
         <!-- Connexion PostgreSQL configurée dans WildFly -->
-        <jta-data-source>java:/PostgresDS</jta-data-source>
+        <jta-data-source>java:/EnglishMateDS</jta-data-source>
         <!-- Détection automatique des entités JPA -->
         <exclude-unlisted-classes>false</exclude-unlisted-classes>
 
