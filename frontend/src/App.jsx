@@ -6,6 +6,7 @@ import "./styles/Home.css";
 
 import Sidebar from "./components/Sidebar";
 import Home from "./pages/Dashboard/Home";
+import Progress from "./pages/Dashboard/Progress";
 import Offers from "./pages/offers/Offers";
 import SignupFlow from "./pages/auth/SignupFlow";
 import Login from "./pages/auth/Login";
@@ -18,6 +19,7 @@ import ChooseTutor from "./pages/ChooseTutor";
 import CallMode from "./pages/call/CallMode";
 import ScreenShare from "./pages/screen-share/ScreenShare";
 import Chat from "./components/chat/Chat";
+import { PracticeTrackerProvider } from "./components/PracticeTracker";
 // Page d'accueil publique
 function LandingPage() {
   return (
@@ -210,8 +212,9 @@ function LearnerDashboard() {
 // Application principale et navigation
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+      <BrowserRouter>
+        <PracticeTrackerProvider>
+          <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route
             path="/chat"
@@ -244,6 +247,19 @@ function App() {
               <LearnerDashboard />
             </ProtectedRoute>
           }
+        />
+        <Route
+            path="/dashboard/progress"
+            element={
+              <ProtectedRoute>
+                <div className="app-layout">
+                  <Sidebar />
+                  <main className="main-content">
+                    <Progress />
+                  </main>
+                </div>
+              </ProtectedRoute>
+            }
         />
         <Route
           path="/offers"
@@ -287,8 +303,9 @@ function App() {
             </ProtectedRoute>
           }
         />
-      </Routes>
-    </BrowserRouter>
+          </Routes>
+        </PracticeTrackerProvider>
+      </BrowserRouter>
   );
 }
 

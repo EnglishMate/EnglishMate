@@ -104,11 +104,14 @@ public class AuthResource {
 
         String englishLevel = null;
         boolean placementTestCompleted = false;
+        String nativeLanguage = null;
 
         if (profile != null) {
             englishLevel = profile.getEnglishLevel();
             placementTestCompleted =
                     profile.isPlacementTestCompleted();
+
+            nativeLanguage = profile.getNativeLanguage();
         }
 
         AuthResponse response = new AuthResponse(
@@ -118,6 +121,7 @@ public class AuthResource {
                 englishLevel,
                 placementTestCompleted
         );
+        response.setNativeLanguage(nativeLanguage);
 
         // Subscription information
         response.setSubscriptionType(

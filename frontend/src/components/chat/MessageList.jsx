@@ -6,7 +6,10 @@ import remarkGfm from 'remark-gfm';
 function MessageList({
                          messages,
                          onOpenPanel,
-                         correctionStatuses = {}
+                         correctionStatuses = {},
+                         suggestedTopics = [],
+                         onStartTopic,
+                         isLoading
                      }) {
 
     // Référence vers le dernier élément de la conversation
@@ -77,7 +80,28 @@ function MessageList({
                 ))
 
             )}
+            {/* Sujets proposés dans le fil de conversation */}
+            <div className="suggested-topics">
 
+                <h4>Suggested Topics</h4>
+
+                <div className="topics-list">
+
+                    {suggestedTopics.map((topic) => (
+                        <button
+                            key={topic.title}
+                            type="button"
+                            className="topic-button"
+                            onClick={() => onStartTopic(topic)}
+                            disabled={isLoading}
+                        >
+                            {topic.title}
+                        </button>
+                    ))}
+
+                </div>
+
+            </div>
             {/* Élément invisible pour atteindre le bas de la conversation */}
             <div ref={bottomRef}></div>
 

@@ -48,4 +48,22 @@ public class ChatResource {
 
         return result;
     }
+
+    // ========================================
+    // TRADUCTION DU MESSAGE
+    // POST /api/chat/translation
+    // ========================================
+
+    @POST
+    @Path("/translation")
+    public String translateMessage(ChatRequest request) throws Exception {
+
+        String result = geminiService.translateMessage(
+                request.getMessage(),
+                request.getTargetLanguage()
+        );
+
+        return result;
+    }
+
 }

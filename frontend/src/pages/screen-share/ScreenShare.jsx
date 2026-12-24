@@ -15,10 +15,19 @@ import {
   BookOpen
 } from "lucide-react";
 
+import { usePracticeTracker } from "../../components/PracticeTracker";
 import "./ScreenShare.css";
 
 function ScreenShare() {
   const [isSharing, setIsSharing] = useState(false);
+  const { setScreenShareActive } = usePracticeTracker();
+  useEffect(() => {
+    setScreenShareActive(isSharing);
+
+    return () => {
+      setScreenShareActive(false);
+    };
+  }, [isSharing, setScreenShareActive]);
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
   const [conversationId, setConversationId] = useState(null);

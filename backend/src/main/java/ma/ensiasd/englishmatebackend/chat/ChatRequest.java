@@ -6,6 +6,7 @@ import java.util.List;
 public class ChatRequest {
 
     private String message;
+    private String targetLanguage;
     private List<ChatMessage> history;
 
     public ChatRequest() {
@@ -17,6 +18,14 @@ public class ChatRequest {
 
     public void setMessage(String message) {
         this.message = message;
+    }
+
+    public String getTargetLanguage() {
+        return targetLanguage;
+    }
+
+    public void setTargetLanguage(String targetLanguage) {
+        this.targetLanguage = targetLanguage;
     }
 
     public List<ChatMessage> getHistory() {

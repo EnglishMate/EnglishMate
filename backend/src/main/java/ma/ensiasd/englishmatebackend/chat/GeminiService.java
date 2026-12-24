@@ -171,6 +171,40 @@ public class GeminiService {
     }
 
     // ========================================
+    // TRADUCTION DU MESSAGE
+    // ========================================
+
+    public String translateMessage(String message, String targetLanguage)
+            throws Exception {
+
+        if (message == null || message.isBlank()) {
+            throw new IllegalArgumentException("Message cannot be empty.");
+        }
+
+        if (targetLanguage == null || targetLanguage.isBlank()) {
+            throw new IllegalArgumentException("Target language is required.");
+        }
+
+        String prompt = """
+                You are a professional translator for EnglishMate.
+
+                Translate the following message into %s.
+
+                Instructions:
+                - Preserve the original meaning.
+                - Use natural and grammatically correct language.
+                - Do not add explanations or comments.
+                - Return only the translated text.
+                - Preserve the original tone and intention.
+
+                Text to translate:
+                %s
+                """.formatted(targetLanguage, message);
+
+        return callGemini(prompt);
+    }
+
+    // ========================================
     // APPEL COMMUN A GEMINI
     // ========================================
 

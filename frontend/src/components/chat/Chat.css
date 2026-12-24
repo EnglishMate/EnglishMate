@@ -243,27 +243,38 @@
     background-color: #FFFFFF;
 }
 
-.chat-input-container input {
+/* Multiline Chat Input */
+
+.chat-input-container textarea {
     flex: 1;
     min-width: 0;
+    min-height: 58px;
+    max-height: 120px;
     padding: 19px 20px;
     border: none;
-    border-radius: 30px;
+    border-radius: 22px;
     outline: none;
+    resize: none;
+    overflow-y: hidden;
+    font-family: Arial, sans-serif;
     font-size: 15px;
+    line-height: 1.5;
     background-color: #F5F4F9;
     color: #272757;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
 }
 
-.chat-input-container input::placeholder {
+.chat-input-container textarea::placeholder {
     color: #9998A5;
 }
 
-.chat-input-container input:focus {
+.chat-input-container textarea:focus {
     background-color: #F0EFF7;
     box-shadow: 0 0 0 2px #E1DFEC;
 }
+
+
 
 /* Send Button */
 
@@ -488,8 +499,9 @@
         gap: 8px;
     }
 
-    .chat-input-container input {
-        padding: 15px;
+    .chat-input-container textarea {
+        min-height: 48px;
+        padding: 14px;
         font-size: 13px;
     }
 
@@ -593,7 +605,48 @@
     color: #272757;
     line-height: 1.6;
 }
+/* ========================================
+   TRANSLATION RESULTS
+======================================== */
 
+.translation-section {
+    margin-top: 5px;
+}
+
+.translation-section strong {
+    display: block;
+    margin-bottom: 12px;
+    color: #505081;
+    font-size: 15px;
+}
+
+.translation-section p {
+    margin: 0;
+    padding: 14px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCD9EB;
+    border-radius: 10px;
+    color: #272757;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.copy-translation-button {
+    margin-top: 15px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #505081;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.copy-translation-button:hover {
+    background-color: #272757;
+}
 /* ========================================
    RESPONSIVE SIDE PANEL
 ======================================== */
@@ -684,4 +737,145 @@
 .translation-button:hover {
     transform: translateY(-1px);
     box-shadow: 0 2px 6px rgba(39, 39, 87, 0.12);
+}
+/* ========================================
+   IMPROVED CHAT LAYOUT
+======================================== */
+
+/* Main conversation area */
+.chat-main {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Messages area: scroll independently */
+.message-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Suggested topics integrated into the conversation */
+.suggested-topics {
+    flex-shrink: 0;
+    position: static;
+    padding: 8px 0 18px;
+    border-top: none;
+    background-color: transparent;
+}
+
+.suggested-topics h4 {
+    margin: 0 0 12px;
+    color: #8686AC;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+/* Topic buttons layout */
+.topics-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Input stays at the bottom */
+.chat-input-container {
+    flex-shrink: 0;
+}
+
+/* ========================================
+   MICROPHONE BUTTON
+======================================== */
+
+.chat-input-container .mic-button {
+    min-width: 58px;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    flex-shrink: 0;
+    border: 1px solid #DCD9EB;
+    border-radius: 50%;
+    background-color: #F0EFF7;
+    color: #272757;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chat-input-container .mic-button:hover {
+    background-color: #E1DFEC;
+    border-color: #8686AC;
+}
+
+/* Recording state */
+.chat-input-container .mic-button:focus {
+    outline: none;
+}
+
+.chat-input-container .mic-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* Align microphone and send buttons */
+.chat-input-container .mic-button,
+.chat-input-container button[type="submit"] {
+    align-self: center;
+    flex-shrink: 0;
+}
+/* ========================================
+   RECORDING INDICATOR
+======================================== */
+
+.chat-input-container .mic-button.recording {
+    background-color: #FCE8E8;
+    color: #D93636;
+    border-color: #F0BABA;
+    animation: microphone-pulse 1.2s infinite ease-in-out;
+}
+
+.chat-input-container .mic-button.recording:hover {
+    background-color: #F8DADA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.recording-indicator {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #D93636;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.recording-dot {
+    width: 9px;
+    height: 9px;
+    background-color: #D93636;
+    border-radius: 50%;
+    animation: recording-blink 1s infinite;
+}
+
+@keyframes microphone-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(217, 54, 54, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(217, 54, 54, 0);
+    }
+}
+
+@keyframes recording-blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
 }

@@ -15,11 +15,12 @@ import com.google.api.client.json.webtoken.JsonWebSignature;
 
 import java.util.List;
 
+
 @ApplicationScoped
 public class AuthService {
 
     private static final String GOOGLE_CLIENT_ID =
-            "499664376704-qn9nhoa1qkv5kv871vksa4klobt3tcq9.apps.googleusercontent.com";
+            "759446293689-fgmt8rvnb719vl5v3c7jdo01qi6pud61.apps.googleusercontent.com";
 
     @PersistenceContext(unitName = "EnglishMatePU")
     private EntityManager em;
@@ -70,7 +71,7 @@ public class AuthService {
 
         return user;
     }
-
+    @Transactional
     public User login(String email, String password) {
 
         if (email == null || email.trim().isEmpty()
@@ -81,7 +82,7 @@ public class AuthService {
         String normalizedEmail = email.trim().toLowerCase();
 
         List<User> users = em.createQuery(
-                        "SELECT u FROM User u WHERE u.email = :email",
+                        "SELECT u FROM User u LEFT JOIN FETCH u.learningProfile WHERE u.email = :email",
                         User.class
                 )
                 .setParameter("email", normalizedEmail)
@@ -150,7 +151,7 @@ public class AuthService {
 
             // Search by Google ID first
             List<User> googleUsers = em.createQuery(
-                    "SELECT u FROM User u WHERE u.googleId = :googleId",
+                    "SELECT u FROM User u LEFT JOIN FETCH u.learningProfile WHERE u.googleId = :googleId",
                     User.class
             ).setParameter("googleId", googleId).getResultList();
 
@@ -160,7 +161,7 @@ public class AuthService {
 
             // Search by email
             List<User> emailUsers = em.createQuery(
-                    "SELECT u FROM User u WHERE u.email = :email",
+                    "SELECT u FROM User u LEFT JOIN FETCH u.learningProfile WHERE u.email = :email",
                     User.class
             ).setParameter("email", email).getResultList();
 
@@ -195,6 +196,7 @@ public class AuthService {
 
             em.persist(user);
 
+
             return user;
 
         } catch (TokenVerifier.VerificationException e) {
@@ -221,4 +223,5 @@ public class AuthService {
             user.setLearningProfile(profile);
         }
     }
+
 }

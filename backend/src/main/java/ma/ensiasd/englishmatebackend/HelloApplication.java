@@ -10,7 +10,8 @@ import ma.ensiasd.englishmatebackend.resource.AuthResource;
 import ma.ensiasd.englishmatebackend.resource.GeminiResource;
 import ma.ensiasd.englishmatebackend.resource.PlacementResource;
 import ma.ensiasd.englishmatebackend.resource.SubscriptionResource;
-
+import ma.ensiasd.englishmatebackend.voice.GroqResource;
+import ma.ensiasd.englishmatebackend.resource.ProgressResource;
 @ApplicationPath("/api")
 public class HelloApplication extends Application {
 
@@ -23,7 +24,9 @@ public class HelloApplication extends Application {
                 AuthResource.class,
                 GeminiResource.class,
                 PlacementResource.class,
-                SubscriptionResource.class
+                SubscriptionResource.class,
+                GroqResource.class,
+                ProgressResource.class
         );
     }
 }

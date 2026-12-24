@@ -8,12 +8,18 @@ import jakarta.transaction.Transactional;
 
 import ma.ensiasd.englishmatebackend.entity.User;
 import ma.ensiasd.englishmatebackend.entity.LearningProfile;
+import ma.ensiasd.englishmatebackend.entity.UnlockedLevel;
+
+import java.util.List;
 
 @ApplicationScoped
 public class PlacementService {
 
     @PersistenceContext(unitName = "EnglishMatePU")
     private EntityManager em;
+
+    private static final List<String> LEVELS =
+            List.of("A1", "A2", "B1", "B2", "C1", "C2");
 
     @Transactional
     public LearningProfile savePlacementResult(
@@ -30,7 +36,7 @@ public class PlacementService {
         }
 
         if (englishLevel == null ||
-                !englishLevel.matches("A1|A2|B1|B2|C1|C2")) {
+                !LEVELS.contains(englishLevel)) {
             throw new IllegalArgumentException("Invalid English level.");
         }
 
@@ -48,10 +54,38 @@ public class PlacementService {
             );
         }
 
+        // Enregistrer le niveau initial de l'utilisateur
         profile.setEnglishLevel(englishLevel);
         profile.setPlacementTestCompleted(true);
 
         em.merge(profile);
+
+        // Débloquer tous les niveaux jusqu'au résultat obtenu
+        int achievedLevelIndex = LEVELS.indexOf(englishLevel);
+
+        for (int i = 0; i <= achievedLevelIndex; i++) {
+
+            String level = LEVELS.get(i);
+
+            Long existingLevelCount = em.createQuery(
+                            "SELECT COUNT(ul) FROM UnlockedLevel ul " +
+                                    "WHERE ul.user.id = :userId AND ul.level = :level",
+                            Long.class
+                    )
+                    .setParameter("userId", userId)
+                    .setParameter("level", level)
+                    .getSingleResult();
+
+            if (existingLevelCount == 0) {
+
+                UnlockedLevel unlockedLevel = new UnlockedLevel();
+
+                unlockedLevel.setUser(user);
+                unlockedLevel.setLevel(level);
+
+                em.persist(unlockedLevel);
+            }
+        }
 
         return profile;
     }

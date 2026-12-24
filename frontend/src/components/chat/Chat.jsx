@@ -56,6 +56,14 @@ function Chat() {
 
 // Stocker les éventuelles erreurs de correction
     const [correctionError, setCorrectionError] = useState('');
+    // Stocker le résultat de la traduction
+    const [translationResult, setTranslationResult] = useState(null);
+
+// Indiquer si Gemini est en train de traduire
+    const [isTranslating, setIsTranslating] = useState(false);
+
+// Stocker les éventuelles erreurs de traduction
+    const [translationError, setTranslationError] = useState('');
     // Ouvrir le panneau de correction ou de traduction
     // Ouvrir le panneau de correction ou de traduction
     const handleOpenPanel = async (message, mode) => {
@@ -65,8 +73,71 @@ function Chat() {
 
         setCorrectionResult(null);
         setCorrectionError('');
+        setTranslationResult(null);
+        setTranslationError('');
 
-        // Pour le moment, seule la correction est connectée
+        // Si l'utilisateur demande une traduction
+        if (mode === 'translation') {
+
+            setIsTranslating(true);
+
+            try {
+
+                // Récupérer la langue native de l'utilisateur
+                const savedUser = localStorage.getItem('englishmate_user');
+
+                if (!savedUser) {
+                    throw new Error('User information not found.');
+                }
+
+                const user = JSON.parse(savedUser);
+                const targetLanguage = user.nativeLanguage;
+
+                if (!targetLanguage) {
+                    throw new Error('Native language not found.');
+                }
+
+                // Envoyer le message et la langue cible au backend
+                const response = await fetch(
+                    'http://localhost:8080/englishmate-backend-1.0-SNAPSHOT/api/chat/translation',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            message: message.text,
+                            targetLanguage: targetLanguage
+                        })
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error('Server error: ' + response.status);
+                }
+
+                const result = await response.text();
+
+                setTranslationResult(result);
+
+            } catch (error) {
+
+                console.error('Translation error:', error);
+
+                setTranslationError(
+                    'Unable to translate this message. Please try again.'
+                );
+
+            } finally {
+
+                setIsTranslating(false);
+
+            }
+
+            return;
+        }
+
+// Si l'utilisateur demande une correction
         if (mode !== 'correction') return;
 
         setIsCorrecting(true);
@@ -129,6 +200,20 @@ function Chat() {
         setSelectedMessage(null);
         setPanelMode(null);
     };
+    // Copier le texte traduit
+    const handleCopyTranslation = async () => {
+
+        if (!translationResult) return;
+
+        try {
+            await navigator.clipboard.writeText(translationResult);
+            alert('Translation copied successfully!');
+
+        } catch (error) {
+            console.error('Copy error:', error);
+            alert('Unable to copy the translation.');
+        }
+    };
     // Sauvegarder automatiquement les messages
     useEffect(() => {
         localStorage.setItem(
@@ -176,7 +261,11 @@ function Chat() {
     };
 
     // Envoyer un message à Gemini
-    const handleSendMessage = async (text, displayText = text) => {
+    const handleSendMessage = async (
+        text,
+        displayText = text,
+        isNewConversation = false
+    ) => {
 
         if (isLoading || !text.trim()) return;
 
@@ -204,7 +293,7 @@ function Chat() {
                     },
                     body: JSON.stringify({
                         message: text,
-                        history: messages
+                        history: isNewConversation ? [] : messages
                     })
                 }
             );
@@ -265,13 +354,53 @@ function Chat() {
     };
 
     // Démarrer un parcours à partir du sujet choisi
+    // Démarrer ou changer de parcours d'apprentissage
     const handleStartTopic = (topic) => {
 
-        if (isLoading || messages.length > 0) return;
+        // Ne pas changer de thème pendant une réponse de Gemini
+        if (isLoading) return;
 
+        // Archiver la conversation actuelle si elle contient des messages
+        if (messages.length > 0) {
+
+            let archivedConversations = [];
+
+            try {
+                archivedConversations = JSON.parse(
+                    localStorage.getItem('englishmate-chat-archives') || '[]'
+                );
+
+                if (!Array.isArray(archivedConversations)) {
+                    archivedConversations = [];
+                }
+
+            } catch (error) {
+                archivedConversations = [];
+            }
+
+            const archivedConversation = {
+                id: Date.now(),
+                createdAt: new Date().toISOString(),
+                messages: messages
+            };
+
+            localStorage.setItem(
+                'englishmate-chat-archives',
+                JSON.stringify([
+                    ...archivedConversations,
+                    archivedConversation
+                ])
+            );
+        }
+
+        // Vider l'ancienne conversation
+        setMessages([]);
+
+        // Commencer le nouveau parcours sans ancien historique
         handleSendMessage(
             topic.prompt,
-            `I want to practice: ${topic.title}`
+            `I want to practice: ${topic.title}`,
+            true
         );
     };
 
@@ -304,32 +433,10 @@ function Chat() {
                     messages={messages}
                     onOpenPanel={handleOpenPanel}
                     correctionStatuses={correctionStatuses}
+                    suggestedTopics={suggestedTopics}
+                    onStartTopic={handleStartTopic}
+                    isLoading={isLoading}
                 />
-
-                {/* Sujets proposés au début d'une conversation */}
-                {messages.length === 0 && (
-                    <div className="suggested-topics">
-
-                        <h4>Suggested Topics</h4>
-
-                        <div className="topics-list">
-
-                            {suggestedTopics.map((topic) => (
-                                <button
-                                    key={topic.title}
-                                    type="button"
-                                    className="topic-button"
-                                    onClick={() => handleStartTopic(topic)}
-                                    disabled={isLoading}
-                                >
-                                    {topic.title}
-                                </button>
-                            ))}
-
-                        </div>
-
-                    </div>
-                )}
 
                 {isLoading && (
                     <div className="typing-indicator">
@@ -442,7 +549,39 @@ function Chat() {
 
                             ) : (
 
-                                <p>Translation will be available soon.</p>
+                                <>
+                                    {isTranslating ? (
+
+                                        <p>Translating your message...</p>
+
+                                    ) : translationError ? (
+
+                                        <p>{translationError}</p>
+
+                                    ) : translationResult ? (
+
+                                        <div className="translation-section">
+
+                                            <strong>Translation</strong>
+
+                                            <p>{translationResult}</p>
+
+                                            <button
+                                                type="button"
+                                                className="copy-translation-button"
+                                                onClick={handleCopyTranslation}
+                                            >
+                                                Copy translation
+                                            </button>
+
+                                        </div>
+
+                                    ) : (
+
+                                        <p>Click Translate to translate your message.</p>
+
+                                    )}
+                                </>
 
                             )}
 

@@ -11,6 +11,7 @@ public class AuthResponse {
     private String token;
     private String subscriptionType;
     private String subscriptionStatus;
+    private String nativeLanguage;
 
     public AuthResponse() {
     }
@@ -90,5 +91,12 @@ public class AuthResponse {
 
     public void setSubscriptionStatus(String subscriptionStatus) {
         this.subscriptionStatus = subscriptionStatus;
+    }
+    public String getNativeLanguage() {
+        return nativeLanguage;
+    }
+
+    public void setNativeLanguage(String nativeLanguage) {
+        this.nativeLanguage = nativeLanguage;
     }
 }
