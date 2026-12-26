@@ -15,6 +15,7 @@ RUN mvn clean package -DskipTests
 # ETAPE 2 : Préparer WildFly
 # ==========================================
 FROM quay.io/wildfly/wildfly:41.0.1.Final-jdk21
+ENV JAVA_OPTS="-Xms32m -Xmx192m -XX:MaxMetaspaceSize=192m -XX:ReservedCodeCacheSize=24m -XX:MaxDirectMemorySize=32m"
 
 # Installer le pilote PostgreSQL
 RUN mkdir -p /opt/jboss/wildfly/modules/system/layers/base/org/postgresql/main
