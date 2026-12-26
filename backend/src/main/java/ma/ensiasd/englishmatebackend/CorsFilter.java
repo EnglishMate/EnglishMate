@@ -18,7 +18,7 @@ public class CorsFilter implements ContainerRequestFilter, ContainerResponseFilt
 
     private static final Set<String> ALLOWED_ORIGINS = Set.of(
             "http://localhost:5173",
-            "https://english-mate-nu.vercel.app"
+            "https://english-mate-six.vercel.app"
     );
 
     @Override
