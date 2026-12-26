@@ -1,5 +1,6 @@
 
 import { useState, useRef, useEffect } from 'react';
+import API_BASE_URL from '../../api';
 
 function ChatInput({ onSendMessage, isLoading }) {
 
@@ -120,9 +121,9 @@ function ChatInput({ onSendMessage, isLoading }) {
                 try {
                     setIsTranscribing(true);
 
-                    // Envoyer l'audio à notre backend
+                    // Envoyer l'audio au backend Render
                     const response = await fetch(
-                        'http://localhost:8080/englishmate-backend-1.0-SNAPSHOT/api/transcribe',
+                        `${API_BASE_URL}/api/transcribe`,
                         {
                             method: 'POST',
                             headers: {
@@ -212,12 +213,14 @@ function ChatInput({ onSendMessage, isLoading }) {
                     </svg>
                 )}
             </button>
+
             {isRecording && (
                 <span className="recording-indicator">
                     <span className="recording-dot"></span>
                     Recording...
                 </span>
             )}
+
             <button
                 type="submit"
                 disabled={isLoading || isTranscribing || input.trim() === ''}

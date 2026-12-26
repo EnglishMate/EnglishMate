@@ -4,6 +4,7 @@ import { MessageCircle, Phone, MonitorUp } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import ModeCard from "../../components/ModeCard";
+import API_BASE_URL from "../../api";
 import "../../styles/Home.css";
 
 function Home() {
@@ -30,7 +31,7 @@ function Home() {
           return;
         }
 
-        const response = await fetch("/api/subscription/me", {
+        const response = await fetch(`${API_BASE_URL}/api/subscription/me`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${user.token}`

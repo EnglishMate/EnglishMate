@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react';
+import API_BASE_URL from '../../api';
 import MessageList from './MessageList';
 import ChatInput from './ChatInput';
 import './Chat.css';
@@ -42,29 +43,32 @@ function Chat() {
 
     // Indiquer si Gemini est en train de répondre
     const [isLoading, setIsLoading] = useState(false);
+
     // Gérer le panneau de correction et de traduction
     const [selectedMessage, setSelectedMessage] = useState(null);
     const [panelMode, setPanelMode] = useState(null);
 
-// Stocker le statut de correction de chaque message
+    // Stocker le statut de correction de chaque message
     const [correctionStatuses, setCorrectionStatuses] = useState({});
+
     // Stocker le résultat de la correction
     const [correctionResult, setCorrectionResult] = useState(null);
 
-// Indiquer si Gemini analyse le message
+    // Indiquer si Gemini analyse le message
     const [isCorrecting, setIsCorrecting] = useState(false);
 
-// Stocker les éventuelles erreurs de correction
+    // Stocker les éventuelles erreurs de correction
     const [correctionError, setCorrectionError] = useState('');
+
     // Stocker le résultat de la traduction
     const [translationResult, setTranslationResult] = useState(null);
 
-// Indiquer si Gemini est en train de traduire
+    // Indiquer si Gemini est en train de traduire
     const [isTranslating, setIsTranslating] = useState(false);
 
-// Stocker les éventuelles erreurs de traduction
+    // Stocker les éventuelles erreurs de traduction
     const [translationError, setTranslationError] = useState('');
-    // Ouvrir le panneau de correction ou de traduction
+
     // Ouvrir le panneau de correction ou de traduction
     const handleOpenPanel = async (message, mode) => {
 
@@ -99,7 +103,7 @@ function Chat() {
 
                 // Envoyer le message et la langue cible au backend
                 const response = await fetch(
-                    'http://localhost:8080/englishmate-backend-1.0-SNAPSHOT/api/chat/translation',
+                    `${API_BASE_URL}/api/chat/translation`,
                     {
                         method: 'POST',
                         headers: {
@@ -137,7 +141,7 @@ function Chat() {
             return;
         }
 
-// Si l'utilisateur demande une correction
+        // Si l'utilisateur demande une correction
         if (mode !== 'correction') return;
 
         setIsCorrecting(true);
@@ -145,7 +149,7 @@ function Chat() {
         try {
 
             const response = await fetch(
-                'http://localhost:8080/englishmate-backend-1.0-SNAPSHOT/api/chat/correction',
+                `${API_BASE_URL}/api/chat/correction`,
                 {
                     method: 'POST',
                     headers: {
@@ -166,8 +170,10 @@ function Chat() {
             const result = JSON.parse(responseText);
 
             // Vérifier la structure de la réponse
-            if (typeof result.hasErrors !== 'boolean'
-                || typeof result.corrected !== 'string') {
+            if (
+                typeof result.hasErrors !== 'boolean' ||
+                typeof result.corrected !== 'string'
+            ) {
                 throw new Error('Invalid correction response.');
             }
 
@@ -195,11 +201,13 @@ function Chat() {
 
         }
     };
+
     // Fermer le panneau latéral
     const handleClosePanel = () => {
         setSelectedMessage(null);
         setPanelMode(null);
     };
+
     // Copier le texte traduit
     const handleCopyTranslation = async () => {
 
@@ -214,6 +222,7 @@ function Chat() {
             alert('Unable to copy the translation.');
         }
     };
+
     // Sauvegarder automatiquement les messages
     useEffect(() => {
         localStorage.setItem(
@@ -285,7 +294,7 @@ function Chat() {
         try {
 
             const response = await fetch(
-                'http://localhost:8080/englishmate-backend-1.0-SNAPSHOT/api/chat',
+                `${API_BASE_URL}/api/chat`,
                 {
                     method: 'POST',
                     headers: {
@@ -353,7 +362,6 @@ function Chat() {
         }
     };
 
-    // Démarrer un parcours à partir du sujet choisi
     // Démarrer ou changer de parcours d'apprentissage
     const handleStartTopic = (topic) => {
 
@@ -403,7 +411,6 @@ function Chat() {
             true
         );
     };
-
 
     return (
         <div className={`chat-container ${panelMode ? 'panel-open' : ''}`}>
@@ -484,7 +491,6 @@ function Chat() {
                             <p>{selectedMessage.text}</p>
 
                         </div>
-
 
                         <div className="panel-result">
 
@@ -586,7 +592,6 @@ function Chat() {
                             )}
 
                         </div>
-
 
                     </div>
 

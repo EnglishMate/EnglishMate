@@ -1,5 +1,5 @@
-const API_URL = "/api/account";
-
+import API_BASE_URL from "../api";
+const API_URL = `${API_BASE_URL}/api/account`;
 function getToken() {
     const storedUser = localStorage.getItem("englishmate_user");
 

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { usePracticeTracker } from "../../components/PracticeTracker";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../../api";
 import "../../styles/CallMode.css";
 
 const tutors = [
@@ -425,7 +426,7 @@ function CallMode() {
             }
 
             const response = await fetch(
-                `/api/gemini/token?voiceName=${encodeURIComponent(selectedTutor.voiceName)}`,
+                `${API_BASE_URL}/api/gemini/token?voiceName=${encodeURIComponent(selectedTutor.voiceName)}`,
                 {
                     method: "POST",
                     headers: {

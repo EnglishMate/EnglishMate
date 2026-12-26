@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../../api";
 import {
     Lock,
     Unlock,
@@ -159,7 +160,7 @@ function Progress() {
                 }
 
                 const response = await fetch(
-                    `/api/progress/history?year=${calendarYear}&month=${calendarMonth + 1}`,
+                    `${API_BASE_URL}/api/progress/history?year=${calendarYear}&month=${calendarMonth + 1}`,
                     {
                         method: "GET",
                         headers: {
@@ -210,12 +211,15 @@ function Progress() {
                     throw new Error("Authentication token not found.");
                 }
 
-                const response = await fetch("/api/progress/me", {
-                    method: "GET",
-                    headers: {
-                        Authorization: `Bearer ${user.token}`
+                const response = await fetch(
+                    `${API_BASE_URL}/api/progress/me`,
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: `Bearer ${user.token}`
+                        }
                     }
-                });
+                );
 
                 const data = await response.json();
 

@@ -10,7 +10,7 @@ import {
   Crown,
   CreditCard
 } from "lucide-react";
-
+import API_BASE_URL from "../../api";
 import "./Offers.css";
 
 function Offers() {
@@ -57,7 +57,7 @@ function Offers() {
 
       const token = getToken();
 
-      const response = await fetch("/api/subscription/me", {
+      const response = await fetch(`${API_BASE_URL}/api/subscription/me`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`
@@ -97,7 +97,7 @@ function Offers() {
 
       const token = getToken();
 
-      const response = await fetch("/api/subscription/activate", {
+      const response = await fetch(`${API_BASE_URL}/api/subscription/activate`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

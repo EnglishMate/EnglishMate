@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
+import API_BASE_URL from '../../api';
 import './SignupFlow.css';
 
 const languages = [
@@ -276,7 +277,7 @@ function SignupFlow() {
                 }
             };
 
-            const response = await fetch('/api/auth/google/register', {
+            const response = await fetch(`${API_BASE_URL}/api/auth/google/register`,{
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

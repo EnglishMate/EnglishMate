@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { usePracticeTracker } from "../../components/PracticeTracker";
+import API_BASE_URL from "../../api";
 import "./ScreenShare.css";
 
 function ScreenShare() {
@@ -102,7 +103,7 @@ function ScreenShare() {
           throw new Error("Please log in again.");
         }
 
-        const response = await fetch("/api/gemini/conversations", {
+        const response = await fetch(`${API_BASE_URL}/api/gemini/conversations`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${storedUser.token}`
@@ -203,13 +204,13 @@ function ScreenShare() {
       }
 
       const response = await fetch(
-        `/api/gemini/conversations/${id}/messages`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${storedUser.token}`
+          `${API_BASE_URL}/api/gemini/conversations/${id}/messages`,
+          {
+              method: "GET",
+              headers: {
+                  Authorization: `Bearer ${storedUser.token}`
+              }
           }
-        }
       );
 
       const data = await response.json();
@@ -283,7 +284,7 @@ function ScreenShare() {
         throw new Error("Please log in again.");
       }
 
-      const response = await fetch("/api/gemini/analyze-image", {
+      const response = await fetch(`${API_BASE_URL}/api/gemini/analyze-image`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
