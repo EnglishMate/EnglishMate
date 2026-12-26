@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './PlacementTest.css';
-
+import API_BASE_URL from '../../api';
 const SECTIONS = {
     GRAMMAR: { label: 'Grammar', icon: '✎', hint: 'Test your grammar skills' },
     READING: { label: 'Reading', icon: '📖', hint: 'Understand English texts' },
@@ -176,7 +176,7 @@ function PlacementTest() {
                 throw new Error('User information is missing. Please log in again.');
             }
 
-            const response = await fetch('/api/assessment/generate', {
+            const response = await fetch(`${API_BASE_URL}/api/assessment/generate`, {
                 method: 'POST',
                 headers: authHeaders(user),
                 body: JSON.stringify({ userId: user.id })
@@ -286,7 +286,7 @@ function PlacementTest() {
         setSubmitError('');
 
         try {
-            const response = await fetch('/api/assessment/submit', {
+            const response = await fetch(`${API_BASE_URL}/api/assessment/submit`, {
                 method: 'POST',
                 headers: authHeaders(user),
                 body: JSON.stringify({
