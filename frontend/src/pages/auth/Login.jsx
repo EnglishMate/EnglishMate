@@ -1,4 +1,5 @@
 
+import API_BASE_URL from '../../api';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
@@ -27,7 +28,7 @@ function Login() {
         try {
             setLoading(true);
 
-            const response = await fetch('/api/auth/login', {
+            const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -74,8 +75,7 @@ function Login() {
 
             console.log('GOOGLE LOGIN:', googleLoginData);
 
-            // Nouvel endpoint Google Login
-            const response = await fetch('/api/auth/google/login', {
+            const response = await fetch(`${API_BASE_URL}/api/auth/google/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

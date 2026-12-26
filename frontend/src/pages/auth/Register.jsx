@@ -1,4 +1,5 @@
 
+import API_BASE_URL from '../../api';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
@@ -48,7 +49,7 @@ function Register() {
         try {
             setLoading(true);
 
-            const response = await fetch('/api/auth/register', {
+            const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -109,8 +110,7 @@ function Register() {
 
             console.log('GOOGLE REGISTER:', googleRegisterData);
 
-            // Nouvel endpoint Google Register
-            const response = await fetch('/api/auth/google/register', {
+            const response = await fetch(`${API_BASE_URL}/api/auth/google/register`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

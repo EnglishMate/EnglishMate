@@ -1,4 +1,3 @@
-
 package ma.ensiasd.englishmatebackend;
 
 import jakarta.ws.rs.container.ContainerRequestContext;
@@ -17,19 +16,28 @@ public class CorsFilter implements ContainerResponseFilter {
             ContainerResponseContext responseContext
     ) throws IOException {
 
-        responseContext.getHeaders().add(
-                "Access-Control-Allow-Origin",
-                "http://localhost:5173"
-        );
+        String origin = requestContext.getHeaderString("Origin");
 
-        responseContext.getHeaders().add(
+        if ("http://localhost:5173".equals(origin)) {
+            responseContext.getHeaders().putSingle(
+                    "Access-Control-Allow-Origin",
+                    origin
+            );
+        }
+
+        responseContext.getHeaders().putSingle(
                 "Access-Control-Allow-Methods",
                 "GET, POST, PUT, DELETE, OPTIONS"
         );
 
-        responseContext.getHeaders().add(
+        responseContext.getHeaders().putSingle(
                 "Access-Control-Allow-Headers",
                 "Content-Type, Authorization"
+        );
+
+        responseContext.getHeaders().putSingle(
+                "Vary",
+                "Origin"
         );
     }
 }
