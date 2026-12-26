@@ -1,4 +1,20 @@
 
 /subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-class-name=org.postgresql.Driver)
 
-/subsystem=datasources/data-source=EnglishMateDS:add(jndi-name=java:/EnglishMateDS,driver-name=postgresql,connection-url="jdbc:postgresql://ep-royal-truth-bg6srdiw-pooler.c-9.eu-central-1.aws.neon.tech/englishmate?sslmode=require",user-name="${env.DB_USERNAME}",password="${env.DB_PASSWORD}",enabled=true,use-java-context=true)
+/subsystem=datasources/data-source=EnglishMateDS:add( \
+    jndi-name=java:/EnglishMateDS, \
+    driver-name=postgresql, \
+    connection-url="jdbc:postgresql://ep-royal-truth-bg6srdiw-pooler.c-9.eu-central-1.aws.neon.tech/englishmate?sslmode=require", \
+    user-name="${env.DB_USERNAME}", \
+    password="${env.DB_PASSWORD}", \
+    enabled=true, \
+    use-java-context=true, \
+    check-valid-connection-sql="SELECT 1", \
+    background-validation=true, \
+    background-validation-millis=60000, \
+    validate-on-match=false, \
+    idle-timeout-minutes=5, \
+    min-pool-size=0, \
+    max-pool-size=5, \
+    blocking-timeout-wait-millis=30000 \
+)
