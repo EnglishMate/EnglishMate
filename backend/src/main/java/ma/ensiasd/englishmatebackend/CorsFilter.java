@@ -1,3 +1,4 @@
+
 package ma.ensiasd.englishmatebackend;
 
 import jakarta.ws.rs.container.ContainerRequestContext;
@@ -13,7 +14,7 @@ public class CorsFilter implements ContainerResponseFilter {
 
     private static final Set<String> ALLOWED_ORIGINS = Set.of(
             "http://localhost:5173",
-            "https://english-mate-nu.vercel.app/"
+            "https://english-mate-nu.vercel.app"
     );
 
     @Override
